@@ -11,8 +11,9 @@ const HOME = {
 export function office() {
   const poster = $('og-poster'), track = $('og-scenes'), hud = $('og-hud'), finisher = $('og-finisher')
   const logo = poster.querySelector('.wordmark')
-  const tabs = [...poster.querySelectorAll('[data-go]')]
-  let at = 0, auto = !calm, seen = false
+  const tabs = [...poster.querySelectorAll('[data-go]')], nudge = $('og-nudge')
+  const names = tabs.map(tab => tab.textContent.trim())
+  let at = 0, want = 0, auto = !calm, seen = false
 
   function cheer() {
     finisher.classList.remove('on')
@@ -23,20 +24,39 @@ export function office() {
     logo, cheer, say: text => { if (at === i) hud.textContent = text }
   }))
 
-  const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' })
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => go(i)))
-  track.addEventListener('scroll', () => {
-    const i = clamp(Math.round(track.scrollLeft / track.clientWidth), 0, courts.length - 1)
-    if (i === at) return
+  // the next court peeks in from the side, so the far end of the track is one card minus that sliver
+  const far = () => track.scrollWidth - track.clientWidth
+  const go = i => {
+    want = i
+    track.scrollTo({ left: i ? far() : 0, behavior: calm ? 'auto' : 'smooth' })
+  }
+  function show(i) {
     courts[at].rest()
     at = i
+    poster.dataset.at = i
     tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i))
+    nudge.firstElementChild.textContent = names[1 - i]
     hud.textContent = courts[i].invite()
+  }
+  nudge.setAttribute('aria-label', `Show ${names[1]}`)
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => go(i)))
+  nudge.addEventListener('click', () => {
+    go(1 - at)
+    nudge.setAttribute('aria-label', `Show ${names[1 - want]}`)
+  })
+  ;[...track.children].forEach((scene, i) => scene.addEventListener('click', () => { if (i !== at) go(i) }))
+  track.addEventListener('scroll', () => {
+    const i = track.scrollLeft > far() / 2 ? 1 : 0
+    if (i === at) return
+    if (i !== want) { auto = false; want = i } // swiped by hand
+    show(i)
+    nudge.setAttribute('aria-label', `Show ${names[1 - i]}`)
   }, { passive: true })
 
   // it slides by itself only until the visitor takes hold of it
+  // (a thumb that only scrolls the page past the picture ends in pointercancel, and does not count)
   const hold = () => { auto = false }
-  poster.addEventListener('pointerdown', hold)
+  poster.addEventListener('pointerup', hold)
   poster.addEventListener('keydown', hold)
   track.addEventListener('wheel', hold, { passive: true })
   onScreen(poster, v => { seen = v }, .5)

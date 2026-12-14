@@ -109,11 +109,23 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 
 /* ---------- Office Games ---------- */
 .office{background:#1b1f4a}
-.office .wordmark{top:4%;transform-origin:50% 40%}
-.office .wordmark img{width:min(92%,640px);height:auto}
-.scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.office .wordmark{top:4%;transform-origin:50% 40%;transition:translate .35s var(--out)}
+.office .poster[data-at="0"] .wordmark{translate:-4% 0}
+.office .poster[data-at="1"] .wordmark{translate:4% 0}
+.office .wordmark img{width:min(86%,640px);height:auto}
+.stage{position:relative}
+.scenes{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .scenes::-webkit-scrollbar{display:none}
-.scene{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.scene{position:relative;flex:0 0 90%;overflow:hidden;border-radius:18px;scroll-snap-align:start;scroll-snap-stop:always}
+.scene:last-child{scroll-snap-align:end}
+.nudge{position:absolute;right:8px;bottom:10px;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 16px;border:2px solid #1b1f4a;border-radius:99px;background:#ffd23f;color:#1b1f4a;font:inherit;font-weight:800;font-size:15px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:scale .14s var(--out)}
+.nudge svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.3s ease-in-out infinite}
+.nudge:active{scale:.96}
+.poster[data-at="1"] .nudge{right:auto;left:8px;flex-direction:row-reverse;padding:0 16px 0 10px}
+.poster[data-at="1"] .nudge svg{rotate:180deg}
+@keyframes nudge{50%{translate:5px 0}}
+.poster[data-at="1"] .nudge svg{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){.nudge svg{animation:none}}
 .rally{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
 .rally-bar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 0}
 @media (min-width:821px){.rally-bar{flex-direction:row;justify-content:center}.office .wordmark{top:2.5%}.office .wordmark img{width:min(64%,620px)}}
