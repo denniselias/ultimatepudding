@@ -1,6 +1,6 @@
 // Two courts that slide past: table tennis and badminton. Tap the ball or the shuttle to keep it up;
 // ten in a row brings the match-winning panel.
-import { $, calm, wide, fit, loop, near, onScreen, image, point, clamp, rand } from './lib.js?v=7f3ac057'
+import { $, calm, wide, fit, loop, near, onScreen, image, point, clamp, rand } from './lib.js?v=f5fb6083'
 
 // where each one rests: the clear air over the net, as fractions of the painting
 const HOME = {

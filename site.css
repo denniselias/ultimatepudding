@@ -20,8 +20,9 @@ section[id]{scroll-margin-top:0}
 /* ---------- hero: one flat dark sheet, the same colour as the logo film's backdrop ---------- */
 .hero{--sheet:#180c1c;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,28px);padding:max(14px,env(safe-area-inset-top)) 14px 20px;
   background:linear-gradient(var(--sheet) 80%,var(--ink))}
-.hero .ident{display:block;width:min(92vw,calc(52svh / 1.42),520px);flex:none;touch-action:manipulation}
-@media (min-width:821px){.hero .ident{width:min(92vw,calc(64svh / 1.42),520px)}}
+.hero .ident{display:block;width:min(92vw,calc(46svh / 1.42),520px);flex:none;touch-action:manipulation}
+@media (min-width:821px){.hero .ident{width:min(92vw,calc(56svh / 1.42),520px)}}
+@media (max-height:700px){.hero .ident{width:min(92vw,calc(42svh / 1.42),520px)}}
 /* the sheet is a shade above the film's own backdrop, so "lighten" leaves no square; edges are feathered too */
 .ident video,.ident img{width:100%;height:auto;aspect-ratio:1;pointer-events:none;mix-blend-mode:lighten;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 3%,#000 99%,transparent);-webkit-mask-composite:source-in;
@@ -216,6 +217,19 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .follow:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.follow:hover{border-color:#ffcf4a}}
 footer .follow{font-size:16px;margin:4px 0;padding:13px 22px;border-color:#ffcf4a}
+
+/* the little pudding that claims the hero's follow button (js/psst.js): it needs room to sit above it */
+.hero .follow{position:relative;z-index:2;margin-top:62px;transition:transform .1s var(--out),background-color .25s,color .25s}
+.hero .follow.lit{background:#ffcf4a;border-color:#fff1c4;color:#2a1030;animation:lit 2.3s ease-in-out infinite}
+@keyframes lit{0%,100%{box-shadow:0 0 0 0 rgba(255,150,40,0)}50%{box-shadow:0 0 0 6px rgba(255,150,40,.22),0 0 28px 4px rgba(255,150,40,.6)}}
+.psst{position:absolute;left:0;right:0;bottom:calc(100% - 8px);height:0;visibility:hidden;pointer-events:none}
+.psst.on{visibility:visible}
+.psst.said canvas,.psst.said img{pointer-events:auto}
+.psst canvas{position:absolute;left:2px;bottom:0;width:68px;height:69px;max-width:none;transform-origin:50% 100%}
+.psst img{position:absolute;left:66px;bottom:16px;width:126px;height:auto;max-width:none;opacity:0;transform:scale(.4) rotate(-14deg);transform-origin:6% 100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .15s}
+.psst.said img{opacity:1;transform:none;transition-delay:.12s}
+@media (min-width:821px){.hero .follow{margin-top:78px}.psst canvas{left:-14px;width:88px;height:89px}.psst img{left:70px;bottom:20px;width:154px}}
+@media (prefers-reduced-motion:reduce){.hero .follow.lit{animation:none}.psst img{transition:none}}
 footer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:40px 16px max(28px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;text-align:center}
 footer i{width:54px;height:54px;background:currentColor;-webkit-mask:url(studio-mark.png) center/contain no-repeat;mask:url(studio-mark.png) center/contain no-repeat}
 footer a{color:inherit;font-size:16px;padding:8px}
