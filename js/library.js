@@ -1,5 +1,5 @@
 // The painted window is the puzzle: tap a dark pane and every pane of its colour that touches it lights.
-import { $, calm, image, near, loop, fit, point, clamp, rand } from './lib.js?v=6fdb465a'
+import { $, calm, image, near, loop, fit, point, clamp, rand } from './lib.js?v=be34e8fa'
 
 const crop = { x: 112, y: 0, w: 800, h: 1240 }
 const win = { left: 320, right: 708, top: 66, bottom: 896 }

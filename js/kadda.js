@@ -1,5 +1,5 @@
 // The tea stall: walk the street, change the weather, poke the regulars, and pull a chaya.
-import { $, calm, image, near, loop, fit, clamp, rand } from './lib.js?v=6fdb465a'
+import { $, calm, image, near, loop, fit, clamp, rand } from './lib.js?v=be34e8fa'
 
 // how far each frame of the pour sits off its mark, from the game's own alignment file
 const nudge = [[7, -4], [1, -4], [7, -4], [2, -4], [-16, -6], [-1, -4], [3, -4], [-3, -4]]

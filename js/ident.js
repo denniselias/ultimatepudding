@@ -1,6 +1,6 @@
-// The logo reveal: the pudding is built from cut-paper pieces (art/brand/pudding.webp?v=6fdb465a), then the name
+// The logo reveal: the pudding is built from cut-paper pieces (art/brand/pudding.webp?v=be34e8fa), then the name
 // bounces in. It keeps fidgeting afterwards; tap to watch it again. Animation by GPT (Astra).
-import { $, calm, image, fit, loop, clamp, out } from './lib.js?v=6fdb465a'
+import { $, calm, image, fit, loop, clamp, out } from './lib.js?v=be34e8fa'
 
 // one row per letter: x in the atlas, width, height, then its place in the whole name
 const glyphs = [[0,244,272,104,19],[248,179,265,303,22],[431,205,261,435,18],[640,129,256,590,17],[773,273,271,673,10],[1050,230,273,906,10],[1284,178,267,1085,8],[1466,214,286,1216,0],[1684,290,413,0,277],[1978,271,378,242,306],[2253,263,390,468,298],[2520,253,386,685,298],[2777,142,373,909,302],[2923,300,378,1000,301],[3227,285,416,1241,275]]
@@ -29,8 +29,7 @@ function keys(t, ...pairs) {
 
 export async function ident() {
   const stage = $('ident')
-  const assets = await Promise.all(['pudding','letters'].map(id =>
-    image('art/brand/'+id+'.webp'))).catch(() => null)
+  const assets = await Promise.all(['art/brand/pudding.webp?v=be34e8fa', 'art/brand/letters.webp?v=be34e8fa'].map(image)).catch(() => null)
   if (!assets) return
   const [art, letters] = assets
   let time = calm ? 4.5 : 0, frozen = false
