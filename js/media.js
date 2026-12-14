@@ -1,5 +1,5 @@
 // Game clips play only while on screen; a tap pauses one and it stays paused. Stills open large.
-import { $, calm, onScreen } from './lib.js'
+import { $, calm, onScreen } from './lib.js?v=7f3ac057'
 
 export function media() {
   const run = video => video.play().catch(() => {})
