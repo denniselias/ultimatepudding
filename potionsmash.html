@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<style>html{background:#140d18;color:#f3e6cf}</style>
+<title>Potion Smash on Google Play</title>
+<meta name="theme-color" content="#140d18">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .go .game{padding:0}
+  .go .poster{max-width:min(100%,calc(100svh * 2 / 3))}
+  @media (min-width:821px){.go .poster{max-width:min(100%,calc(100svh * 1.5))}}
+</style>
+</head>
+<body class="go">
+<!-- The short address for the Instagram bio: it forwards to Google Play and keeps the button for when it cannot. -->
+<main class="game ps">
+  <div class="poster">
+    <picture>
+      <source media="(min-width:821px)" srcset="/art/potion-wide.webp" width="1536" height="1024">
+      <img class="art" src="/art/potion-tall.webp" width="1024" height="1536" alt="Four alchemists and a flame spirit charge a horned monster bursting through a dungeon wall">
+    </picture>
+    <h1 class="wordmark"><img src="/art/potion-logo.webp" width="900" height="450" alt="Potion Smash"></h1>
+    <a class="btn play" id="play" href="https://play.google.com/store/apps/details?id=com.ultimatepudding.potionsmash&amp;referrer=utm_source%3Dinstagram%26utm_campaign%3Dbio"><img src="/media/potion-smash/icon.webp" alt="" width="512" height="512">Get it on Google Play</a>
+  </div>
+</main>
+<script>
+  setTimeout(function () { location.replace(document.getElementById('play').href) }, 600)
+</script>
+</body>
+</html>
