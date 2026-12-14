@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>html{background:#140d18;color:#f3e6cf}</style>
 <title>Ultimate Pudding</title>
 <meta name="description" content="Ultimate Pudding makes games. Potion Smash is out now on Android. The Magic Library is in closed testing. Office Games, Made to Mean and 5 Star Chayya Kadda are coming soon.">
-<meta name="theme-color" content="#f3f0e1">
+<meta name="theme-color" content="#140d18">
 <link rel="canonical" href="https://ultimatepudding.com/">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -13,292 +15,202 @@
 <meta property="og:url" content="https://ultimatepudding.com/">
 <meta property="og:title" content="Ultimate Pudding">
 <meta property="og:description" content="Potion Smash is out now on Android, with more games on the way.">
-<meta property="og:image" content="https://ultimatepudding.com/share.jpg">
-<style>
-@font-face{font-family:Fredoka;src:url(fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond.ttf) format('truetype');font-weight:300 700;font-display:swap}
-@font-face{font-family:Jost;src:url(fonts/Jost.ttf) format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:Nunito;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Caveat;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Noto Serif Kadda';src:url(fonts/NotoSerif-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
-:root{--cream:#f3f0e1;--brown:#2a1509;--night:#24295a;--ink:#1b2049;--paper:#fff6e3;--gold:#ffd23f;--rival:#ff6d4a}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--night);color:var(--paper);font:500 17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:hidden}
-img,video{display:block;max-width:100%}
-a:focus-visible,button:focus-visible{outline:3px solid var(--rival);outline-offset:3px}
-
-/* ---------- hero ---------- */
-.hero{background:var(--cream);color:var(--brown);min-height:92vh;min-height:92svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px 22px}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* the logo animation: its edges fade so it sits on the page with no visible frame */
-.ident{width:min(100vw,max(230px,calc((92vh - 170px) * .818)),600px);width:min(100vw,max(230px,calc((92svh - 170px) * .818)),600px);aspect-ratio:720/880;cursor:pointer;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
-.ident>*{display:block;width:100%;height:100%;object-fit:cover}
-.games{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px;margin-top:12px}
-.games a{color:inherit;text-decoration:none;font-weight:700;font-size:15px;border:2.5px solid var(--brown);border-radius:99px;padding:7px 15px;white-space:nowrap}
-.games a:hover{background:var(--brown);color:var(--cream)}
-.games .now{background:var(--rival);border-color:var(--brown);color:#fff;box-shadow:0 3px 0 var(--brown)}
-.games .now:hover{background:#e8532f}
-
-/* ---------- shared section pieces ---------- */
-.game{padding:clamp(52px,9vh,104px) 18px;position:relative}
-.wrap{max-width:1080px;margin:0 auto}
-.feature{display:grid;grid-template-columns:minmax(0,360px) minmax(0,520px);gap:clamp(26px,5vw,72px);justify-content:center;align-items:center}
-.feature.flip{grid-template-columns:minmax(0,520px) minmax(0,340px)}
-.feature.flip .clip{order:2}
-.about p{margin-top:14px;font-size:clamp(17px,2vw,20px);text-wrap:pretty}
-.about .small{font-size:14px;opacity:.8}
-.status{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:2px solid currentColor;border-radius:99px;padding:3px 14px}
-.btn{display:inline-flex;align-items:center;gap:12px;margin-top:24px;text-decoration:none;font-weight:700;font-size:18px;border-radius:99px;padding:13px 26px;transition:translate .15s,box-shadow .15s}
-
-.clip{position:relative;width:100%;max-width:360px;justify-self:center;border-radius:26px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.clip video{width:100%;height:auto;cursor:pointer}
-.clip button{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,8,20,.62);cursor:pointer;display:grid;place-items:center}
-.clip button::before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px}
-.clip.paused button::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
-
-.shots{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin-top:clamp(30px,5vh,48px)}
-.shots a{display:block;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.38);cursor:zoom-in;transition:translate .18s}
-.shots img{width:100%;height:auto}
-@media (hover:hover){.shots a:hover{translate:0 -6px}.btn:hover{translate:0 -2px}}
-
-/* ---------- Potion Smash ---------- */
-.ps{background:radial-gradient(120% 70% at 30% 10%,#4a2a7a,#1d1038 62%,#140b2a)}
-.ps .feature{grid-template-columns:minmax(0,380px) minmax(0,560px)}
-.ps .clip{max-width:380px;border:3px solid #ffcf4a}
-.ps h2 img{width:100%;height:auto;border-radius:20px;border:3px solid #ffcf4a}
-.ps .status{color:#ffcf4a;margin-bottom:16px}
-.ps .play{background:linear-gradient(#ffdc55,#ffa928);color:#2b1503;box-shadow:0 5px 0 #8a4a00,0 14px 34px rgba(255,170,40,.35);font-size:20px}
-.ps .play img{width:38px;height:38px;border-radius:9px}
-
-/* ---------- Office Games ---------- */
-.office{background:var(--night);text-align:center}
-.soon{display:inline-block;background:var(--rival);color:#fff;border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 4px 0 var(--ink);padding:4px 18px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;rotate:-3deg}
-.office h2{margin:18px 0 6px;font-size:clamp(46px,11vw,96px);line-height:.98;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:-.01em;paint-order:stroke fill;-webkit-text-stroke:.16em var(--ink);text-shadow:0 .11em var(--ink)}
-.office h2 span{color:#fff}
-.office>.wrap>p{max-width:40ch;margin:12px auto 0;font-size:clamp(17px,2.4vw,22px);text-wrap:balance}
-.banner{margin-top:clamp(30px,5vh,48px);border:3.5px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 12px 0 rgba(6,8,30,.6)}
-.banner img{width:100%;height:auto}
-.office .court{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;margin-top:40px;align-items:center}
-.office .wide{list-style:none;display:grid;gap:20px}
-.office .wide img{width:100%;height:auto;border-radius:14px;border:3.5px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.38)}
-.office .clip{border:3.5px solid var(--ink)}
-.office .shots{max-width:860px;margin-inline:auto}
-
-/* ---------- The Magic Library ---------- */
-.library{background:radial-gradient(90% 60% at 72% 24%,#4a1a28,#1a0f0d 70%);color:#f3e2c0;font-family:Jost,system-ui,sans-serif;font-weight:400}
-.library h2{font:600 clamp(48px,7vw,82px)/1 Cormorant,Georgia,serif;color:#e2b65a;margin-top:16px;text-wrap:balance}
-.library .status{color:#e2b65a}
-.library .clip{border:2px solid #9c7330;border-radius:14px}
-.library .join{background:linear-gradient(#f0cb74,#c6953d);color:#2a140b;box-shadow:0 5px 0 #6d4d1c}
-.library .shots a{border:1px solid #9c7330}
-
-/* ---------- Made to Mean ---------- */
-.mean{background:radial-gradient(80% 60% at 28% 30%,#6a3277,#331541 58%,#230d2e);color:#f6e9f2;font-family:Nunito,system-ui,sans-serif;font-weight:600}
-.mean h2{font:700 clamp(46px,7vw,76px)/1.02 Fraunces,Georgia,serif;color:#f0cf7e;margin-top:14px}
-.mean .tag{font:700 clamp(24px,3vw,31px)/1.2 Caveat,cursive;color:#f6dfae;margin-top:4px}
-.mean .status{color:#f0cf7e}
-.mean .clip{border:2px solid #c9a24b}
-.mean h3{font:700 clamp(27px,3.8vw,40px)/1.15 Fraunces,Georgia,serif;color:#f0cf7e;text-align:center;margin-top:clamp(48px,8vh,84px);text-wrap:balance}
-.cast{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px;margin-top:26px;text-align:center}
-.cast img{width:100%;max-width:240px;height:auto;margin:0 auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
-.cast b{position:relative;display:inline-block;margin-top:-16px;rotate:-2deg;background:#f6e7cc;color:#331541;font:700 21px/1.3 Fraunces,Georgia,serif;padding:3px 20px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
-.cast p{max-width:24ch;margin:10px auto 0;font-size:15px;line-height:1.45;text-wrap:balance}
-.cast q{display:block;margin-top:8px;font:700 23px/1.15 Caveat,cursive;color:#f6dfae;text-wrap:balance}
-
-/* ---------- 5 Star Chayya Kadda ---------- */
-.kadda{background:#f6e7cc;color:#2a1f17;font-family:'Noto Serif Kadda',Georgia,serif;font-weight:700;text-align:center}
-.garland{width:min(560px,86%);height:auto;margin:0 auto 6px}
-.kadda h2{display:inline-block;color:#fff7e6;font-size:clamp(28px,5.4vw,52px);line-height:1.2;padding:6px 8px 10px;border-style:solid;border-width:0 44px;border-image:url(media/5-star-chayya-kadda/art/ribbon.webp) 0 70 fill / 0 44px stretch;text-shadow:0 3px 0 rgba(74,20,8,.55)}
-.kadda .status{display:block;width:fit-content;margin:16px auto 0;border:0;border-radius:0;padding:10px 40px;background:url(media/5-star-chayya-kadda/art/slip-long.webp) center/100% 100%;color:#b8432f}
-.stall{margin:34px auto 0;max-width:1000px;border:12px solid #6b4a32;border-radius:18px;box-shadow:0 0 0 3px #2a1f17,0 22px 44px rgba(74,42,16,.35)}
-.kadda .clip{max-width:none;border-radius:6px;box-shadow:none}
-.story{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:40px}
-.story p{max-width:620px;font-size:clamp(17px,2.2vw,21px);line-height:1.6;padding:8px 14px;border-style:solid;border-width:22px;border-image:url(media/5-star-chayya-kadda/art/panel-paper.webp) 44 fill / 22px stretch;filter:drop-shadow(0 8px 14px rgba(74,42,16,.22));text-wrap:pretty}
-.story img{width:clamp(56px,9vw,110px);height:auto;flex:none}
-.kadda .shots{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}
-.kadda .shots li{grid-column:span 2}
-.kadda .shots li:nth-child(n+4){grid-column:span 3}
-.kadda .shots a{border:4px solid #6b4a32;box-shadow:0 8px 20px rgba(74,42,16,.25)}
-
-footer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--cream);color:var(--brown);padding:32px 16px max(28px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;letter-spacing:.05em;text-align:center}
-footer i{width:46px;height:46px;background:currentColor;-webkit-mask:url(studio-mark.png) center/contain no-repeat;mask:url(studio-mark.png) center/contain no-repeat}
-footer a{color:inherit;letter-spacing:0;font-size:16px;padding:4px 8px}
-footer span{text-transform:uppercase}
-
-dialog{border:0;background:transparent;padding:0;margin:auto;max-width:96vw;max-height:94vh}
-dialog img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
-dialog::backdrop{background:rgba(8,6,18,.88)}
-
-/* a tall clip never outgrows a short screen, such as the Fold opened out */
-@media (min-width:821px){.feature .clip,.office .court .clip,.ps .clip{max-width:min(380px,max(280px,calc(88vh * .5625)))}}
-@media (max-width:820px){
-  .feature,.feature.flip,.ps .feature{grid-template-columns:minmax(0,1fr);text-align:center}
-  .feature.flip .clip{order:0}
-  .feature .about{order:-1}
-  .about p{margin-inline:auto;max-width:36em}
-  .clip,.ps .clip{max-width:min(320px,82vw)}
-  .office .court{grid-template-columns:minmax(0,1fr)}
-  /* stills become a row to swipe through, with the next one peeking in */
-  .shots,.office .shots,.kadda .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:8px 18px 22px;scroll-padding-inline:18px;max-width:none}
-  .shots li{flex:0 0 min(58%,260px);scroll-snap-align:start}
-  .kadda .shots li{flex-basis:84%}
-  .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stall{border-width:7px}
-  .story img{display:none}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shots a,.btn{transition:none}}
-</style>
+<meta property="og:image" content="https://ultimatepudding.com/art/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="art/logo/flame.webp">
+<link rel="preload" as="image" href="art/logo/cap.webp">
+<link rel="stylesheet" href="site.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header class="hero">
-  <h1>Ultimate Pudding</h1>
-  <div class="ident" id="ident" role="img" aria-label="Ultimate Pudding logo: a smug pudding on a plate in front of a flame">
-    <noscript><img src="pudding.webp" alt="" width="720" height="880"></noscript>
+  <h1 class="sr">Ultimate Pudding</h1>
+  <div class="ident">
+    <canvas id="ident" role="img" aria-label="Ultimate Pudding: a smug pudding on a plate in front of a flame"></canvas>
+    <noscript><img src="art/logo/still.webp" width="1024" height="1220" alt=""></noscript>
   </div>
-  <nav class="games" aria-label="Our games">
-    <a class="now" href="#potion-smash">Potion Smash, out now</a>
-    <a href="#office-games">Office Games</a>
-    <a href="#magic-library">The Magic Library</a>
-    <a href="#made-to-mean">Made to Mean</a>
-    <a href="#chayya-kadda">5 Star Chayya Kadda</a>
+  <nav class="tiles" aria-label="Our games">
+    <a class="tile t-ps" href="#potion-smash"><img src="art/potion-logo.webp" width="900" height="450" alt="Potion Smash"><span>Out now</span></a>
+    <a class="tile t-og" href="#office-games"><img src="art/office-logo.webp" width="1200" height="245" alt="Office Games"></a>
+    <a class="tile t-ml" href="#magic-library"><img src="art/library-logo.webp" width="1000" height="333" alt="The Magic Library"></a>
+    <a class="tile t-mm" href="#made-to-mean"><img src="art/mean-logo.webp" width="1100" height="159" alt="Made to Mean"></a>
+    <a class="tile t-ck" href="#chayya-kadda"><img src="art/kadda-logo.webp" width="1000" height="333" alt="5 Star Chayya Kadda"></a>
   </nav>
 </header>
 
 <main>
+<!-- ============ Potion Smash ============ -->
 <section class="game ps" id="potion-smash" aria-labelledby="ps-h">
-  <div class="wrap">
-    <div class="feature">
-      <div class="clip">
-        <video controls muted loop playsinline preload="none" width="720" height="1280" poster="media/potion-smash/clip-poster.webp" src="media/potion-smash/clip.mp4" aria-label="Potion Smash gameplay: a swipe sets off a chain of potion smashes, a monster is knocked out, and the hero turns into an angel"></video>
-      </div>
-      <div class="about">
-        <span class="status">Out now on Android</span>
-        <h2 id="ps-h"><img src="media/potion-smash/feature.webp" width="1024" height="500" alt="Potion Smash"></h2>
-        <p>Swipe the potions together and watch them go off. Chain the smashes, knock out the monster, then fill your heart and pick a side: angel or devil.</p>
-        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ultimatepudding.potionsmash"><img src="media/potion-smash/icon.webp" alt="" width="512" height="512">Get it on Google Play</a>
-        <p class="small">Free on Google Play, with ads, in-app purchases and random items. Rated Everyone 10+.</p>
-      </div>
-    </div>
-    <ul class="shots">
-      <li><a href="media/potion-smash/01-smash.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/01-smash.webp" alt="Swipe, merge, smash: potions on the board and a hit landing on a monster"></a></li>
-      <li><a href="media/potion-smash/02-angel.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/02-angel.webp" alt="The hero transformed into an angel"></a></li>
-      <li><a href="media/potion-smash/03-devil.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/03-devil.webp" alt="The hero transformed into a devil"></a></li>
-      <li><a href="media/potion-smash/04-heroes.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/04-heroes.webp" alt="The hero picker showing Mira, Brum and two more heroes"></a></li>
-      <li><a href="media/potion-smash/05-talents.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/05-talents.webp" alt="A hero talent tree with three branches"></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="game office" id="office-games" aria-labelledby="og-h">
-  <div class="wrap">
-    <span class="soon">Coming soon</span>
-    <h2 id="og-h"><span>Office</span> Games</h2>
-    <p>Things got competitive on the lunch break.</p>
-    <p>Table tennis and badminton, singles and doubles.</p>
-    <div class="banner">
+  <div class="ps-stage" id="ps-stage">
+    <div class="poster">
       <picture>
-        <source media="(max-width: 700px)" srcset="menu-evening-tall.webp" width="1180" height="1013">
-        <img loading="lazy" src="menu-evening.webp" width="1920" height="1086" alt="Colleagues playing table tennis and badminton in the office after dark">
+        <source media="(min-width:821px)" srcset="art/potion-wide.webp" width="1536" height="1024">
+        <img class="art" loading="lazy" src="art/potion-tall.webp" width="1024" height="1536" alt="Four alchemists and a flame spirit charge a horned monster bursting through a dungeon wall">
       </picture>
+      <h2 class="wordmark" id="ps-h"><img src="art/potion-logo.webp" width="900" height="450" alt="Potion Smash"></h2>
+      <div class="hp" id="ps-hp" aria-hidden="true"><i></i></div>
+      <div class="ko" id="ps-ko" aria-hidden="true">K.O.</div>
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.ultimatepudding.potionsmash"><img src="media/potion-smash/icon.webp" alt="" width="512" height="512">Get it on Google Play</a>
     </div>
-    <div class="court">
-      <div class="clip">
-        <video controls muted loop playsinline preload="none" width="720" height="1280" poster="media/office-games/clip-poster.webp" src="media/office-games/clip.mp4" aria-label="Office Games: a long table tennis rally with a diving save, then badminton singles and doubles on an office rooftop court"></video>
-      </div>
-      <ul class="wide">
-        <li><img loading="lazy" width="1440" height="810" src="media/office-games/01-singles.webp" alt="Table tennis singles, Vikram against Meena, mid rally"></li>
-        <li><img loading="lazy" width="1600" height="740" src="media/office-games/02-doubles.webp" alt="Table tennis doubles with colleagues watching from their desks"></li>
-      </ul>
+    <div class="board-wrap">
+      <p class="hint" id="ps-hint" aria-live="polite">Swipe two matching potions together. Hit the monster.</p>
+      <div class="board" id="board" role="group" aria-label="Potion board"></div>
     </div>
-    <ul class="shots">
-      <li><a href="media/office-games/03-badminton.webp"><img loading="lazy" width="900" height="1600" src="media/office-games/03-badminton.webp" alt="A badminton smash on the rooftop court at sunset"></a></li>
-      <li><a href="media/office-games/04-badminton-doubles.webp"><img loading="lazy" width="900" height="1600" src="media/office-games/04-badminton-doubles.webp" alt="Badminton doubles in the middle of a fast rally"></a></li>
-      <li><a href="media/office-games/05-finisher.webp"><img loading="lazy" width="900" height="1600" src="media/office-games/05-finisher.webp" alt="Comic-style match-winning panel: Vikram wins 11 to 8"></a></li>
-    </ul>
+    <canvas class="fx" id="ps-fx" aria-hidden="true"></canvas>
   </div>
+  <div class="about">
+    <p>Swipe the potions together and watch them go off. Chain the smashes, knock out the monster, then fill your heart and pick a side: angel or devil.</p>
+    <p class="small">Out now on Android. Free, with ads, in-app purchases and random items. Rated Everyone 10+.</p>
+  </div>
+  <ul class="reel">
+    <li class="clip"><video muted loop playsinline preload="none" width="720" height="1280" poster="media/potion-smash/clip-poster.webp" src="media/potion-smash/clip.mp4" aria-label="Potion Smash gameplay: a swipe sets off a chain of potion smashes, a monster is knocked out, and the hero turns into an angel"></video></li>
+    <li><a href="media/potion-smash/01-smash.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/01-smash.webp" alt="Swipe, merge, smash: potions on the board and a hit landing on a monster"></a></li>
+    <li><a href="media/potion-smash/02-angel.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/02-angel.webp" alt="The hero transformed into an angel"></a></li>
+    <li><a href="media/potion-smash/03-devil.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/03-devil.webp" alt="The hero transformed into a devil"></a></li>
+    <li><a href="media/potion-smash/04-heroes.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/04-heroes.webp" alt="The hero picker showing Mira, Brum and two more heroes"></a></li>
+    <li><a href="media/potion-smash/05-talents.webp"><img loading="lazy" width="900" height="1600" src="media/potion-smash/05-talents.webp" alt="A hero talent tree with three branches"></a></li>
+  </ul>
 </section>
 
-<section class="game library" id="magic-library" aria-labelledby="ml-h">
-  <div class="wrap">
-    <div class="feature flip">
-      <div class="clip">
-        <video controls muted loop playsinline preload="none" width="720" height="1164" poster="media/magic-library/clip-poster.webp" src="media/magic-library/clip.mp4" aria-label="The Magic Library: glass tiles light up and reveal a painting, then the library shelf with a white cat asleep on top"></video>
-      </div>
-      <div class="about">
-        <span class="status">In closed testing</span>
-        <h2 id="ml-h">The Magic Library</h2>
-        <p>Light the coloured glass, one tap at a time, and another page of the story is yours. Witches, vampires, a slowly filling bookshelf and one very relaxed cat.</p>
-        <a class="btn join" href="https://docs.google.com/forms/d/e/1FAIpQLSd_Mk8puBanAVsuTR6A4RoaUsqxNisoHxYcjunksjFftpUcLg/viewform">Ask to join the test</a>
-        <p class="small">Android only. You'll need the email address you use on Google Play.<br>A romance story puzzle for adults (18+).</p>
-      </div>
-    </div>
-    <ul class="shots">
-      <li><a href="media/magic-library/01-reveal.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/01-reveal.webp" alt="A puzzle almost lit, the picture behind it showing through"></a></li>
-      <li><a href="media/magic-library/02-library.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/02-library.webp" alt="The library shelf with books, keepsakes and a sleeping cat"></a></li>
-      <li><a href="media/magic-library/03-puzzle.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/03-puzzle.webp" alt="A coloured glass puzzle board before the first tap"></a></li>
-      <li><a href="media/magic-library/04-story.webp"><img loading="lazy" width="900" height="1600" src="media/magic-library/04-story.webp" alt="Page one of a story, with an illustration and text"></a></li>
-      <li><a href="media/magic-library/05-chapter.webp"><img loading="lazy" width="900" height="1600" src="media/magic-library/05-chapter.webp" alt="A later story page where glass rains from a broken window"></a></li>
-    </ul>
+<!-- ============ Office Games ============ -->
+<section class="game office" id="office-games" aria-labelledby="og-h">
+  <div class="poster" id="og-poster">
+    <picture>
+      <source media="(min-width:821px)" srcset="art/office-wide.webp" width="1536" height="1024">
+      <img class="art" loading="lazy" src="art/office-tall.webp" width="1024" height="1536" alt="Four colleagues leap and lunge with badminton rackets and table tennis bats as a shuttlecock and a ball collide">
+    </picture>
+    <h2 class="wordmark" id="og-h"><img src="art/office-logo.webp" width="1200" height="245" alt="Office Games"></h2>
+    <canvas class="rally" id="rally" tabindex="0" role="button" aria-label="Keep the ball in the air"></canvas>
+    <p class="hud" id="og-hud" aria-live="polite">Tap the ball. Ten in a row ends the match.</p>
+    <img class="finisher" id="og-finisher" loading="lazy" src="media/office-games/05-finisher.webp" width="900" height="1600" alt="">
   </div>
-</section>
-
-<section class="game mean" id="made-to-mean" aria-labelledby="mm-h">
-  <div class="wrap">
-    <div class="feature">
-      <div class="clip">
-        <video controls muted loop playsinline preload="none" width="720" height="1280" poster="media/made-to-mean/clip-poster.webp" src="media/made-to-mean/clip.mp4" aria-label="Made to Mean: shaping a wax band, weighing and melting gold, quenching the cast, then two finished sapphire rings turning"></video>
-      </div>
-      <div class="about">
-        <span class="status">Coming soon</span>
-        <h2 id="mm-h">Made to Mean</h2>
-        <p class="tag">a cozy jeweller's tale</p>
-        <p>Ilsa quits her office job and borrows a workbench in the little seaside town of Saltmere. Shape the wax, melt the gold, set the stones, and hand each piece to the person it was made for.</p>
-      </div>
-    </div>
-    <h3>Every piece has a person behind it</h3>
-    <ul class="cast">
-      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-ilsa.webp" alt="Ilsa, a young woman with wavy dark hair, holding jeweller's pliers"><b>Ilsa</b><p>That's you. Eight years of slide decks, right up to slide 47.</p><q>I'm taking me offline.</q></li>
-      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-agnes.webp" alt="Agnes, an older woman with silver hair and round glasses, raising a finger"><b>Agnes</b><p>A retired engraver who teaches by sticky note.</p><q>Weigh twice, melt once.</q></li>
-      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-theo.webp" alt="Theo, a nervous young man with glasses and binoculars"><b>Theo</b><p>Your first client. He counts seabirds, and he's about to propose.</p><q>I have three plans.</q></li>
-      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-mara.webp" alt="Mara, a smiling swimmer with a yellow headband and a coral towel"><b>Mara</b><p>Swims in the sea every morning, even in February.</p><q>You're standing on my towel.</q></li>
-    </ul>
-    <ul class="shots">
-      <li><a href="media/made-to-mean/01-title.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/01-title.webp" alt="Made to Mean title screen with a ring box and showcase photographs"></a></li>
-      <li><a href="media/made-to-mean/03-workbench.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/03-workbench.webp" alt="The workbench with a rose gold ring and its design choices"></a></li>
-      <li><a href="media/made-to-mean/04-melt.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/04-melt.webp" alt="Melting gold with a torch beside the casting flask"></a></li>
-      <li><a href="media/made-to-mean/02-necklace.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/02-necklace.webp" alt="A layered gold necklace with aquamarine drops being worn"></a></li>
-      <li><a href="media/made-to-mean/05-story.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/05-story.webp" alt="A museum story scene: a necklace in a glass case and a line of dialogue"></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="game kadda" id="chayya-kadda" aria-labelledby="ck-h">
-  <div class="wrap">
-    <img class="garland" loading="lazy" src="media/5-star-chayya-kadda/art/jasmine-string.webp" width="900" height="292" alt="">
-    <h2 id="ck-h">5 Star Chayya Kadda</h2>
+  <div class="about">
     <span class="status">Coming soon</span>
-    <div class="stall">
-      <div class="clip">
-        <video controls muted loop playsinline preload="none" width="1280" height="720" poster="media/5-star-chayya-kadda/clip-poster.webp" src="media/5-star-chayya-kadda/clip.mp4" aria-label="5 Star Chayya Kadda: customers crowd a tea stall by the water while a perfect pour sends the takings up"></video>
+    <p>Things got competitive on the lunch break. Table tennis and badminton, singles and doubles.</p>
+  </div>
+  <ul class="reel">
+    <li class="clip"><video muted loop playsinline preload="none" width="720" height="1280" poster="media/office-games/clip-poster.webp" src="media/office-games/clip.mp4" aria-label="Office Games: a long table tennis rally with a diving save, then badminton singles and doubles on an office rooftop court"></video></li>
+    <li><a href="media/office-games/03-badminton.webp"><img loading="lazy" width="900" height="1600" src="media/office-games/03-badminton.webp" alt="A badminton smash on the rooftop court at sunset"></a></li>
+    <li class="land"><a href="media/office-games/01-singles.webp"><img loading="lazy" width="1440" height="810" src="media/office-games/01-singles.webp" alt="Table tennis singles, Vikram against Meena, mid rally"></a></li>
+    <li><a href="media/office-games/04-badminton-doubles.webp"><img loading="lazy" width="900" height="1600" src="media/office-games/04-badminton-doubles.webp" alt="Badminton doubles in the middle of a fast rally"></a></li>
+    <li class="land"><a href="media/office-games/02-doubles.webp"><img loading="lazy" width="1600" height="740" src="media/office-games/02-doubles.webp" alt="Table tennis doubles with colleagues watching from their desks"></a></li>
+  </ul>
+</section>
+
+<!-- ============ The Magic Library ============ -->
+<section class="game library" id="magic-library" aria-labelledby="ml-h">
+  <h2 class="title" id="ml-h"><img loading="lazy" src="art/library-logo.webp" width="1000" height="333" alt="The Magic Library"></h2>
+  <div class="split">
+    <div class="window">
+      <canvas id="glass" tabindex="0" role="button" aria-label="Light the stained glass window"></canvas>
+      <p class="hint" id="ml-hint" aria-live="polite">Tap the dark glass to light the library.</p>
+    </div>
+    <div class="about">
+      <span class="status">In closed testing</span>
+      <p>Light the coloured glass, one tap at a time, and another page of the story is yours. Witches, vampires, a slowly filling bookshelf and one very relaxed cat.</p>
+      <a class="btn join" href="https://docs.google.com/forms/d/e/1FAIpQLSd_Mk8puBanAVsuTR6A4RoaUsqxNisoHxYcjunksjFftpUcLg/viewform">Ask to join the test</a>
+      <p class="small">Android only. You'll need the email address you use on Google Play.<br>A romance story puzzle for adults (18+).</p>
+    </div>
+  </div>
+  <ul class="reel">
+    <li class="clip"><video muted loop playsinline preload="none" width="720" height="1164" poster="media/magic-library/clip-poster.webp" src="media/magic-library/clip.mp4" aria-label="The Magic Library: glass tiles light up and reveal a painting, then the library shelf with a white cat asleep on top"></video></li>
+    <li><a href="media/magic-library/01-reveal.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/01-reveal.webp" alt="A puzzle almost lit, the picture behind it showing through"></a></li>
+    <li><a href="media/magic-library/02-library.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/02-library.webp" alt="The library shelf with books, keepsakes and a sleeping cat"></a></li>
+    <li><a href="media/magic-library/03-puzzle.webp"><img loading="lazy" width="900" height="1454" src="media/magic-library/03-puzzle.webp" alt="A coloured glass puzzle board before the first tap"></a></li>
+    <li><a href="media/magic-library/04-story.webp"><img loading="lazy" width="900" height="1600" src="media/magic-library/04-story.webp" alt="Page one of a story, with an illustration and text"></a></li>
+    <li><a href="media/magic-library/05-chapter.webp"><img loading="lazy" width="900" height="1600" src="media/magic-library/05-chapter.webp" alt="A later story page where glass rains from a broken window"></a></li>
+  </ul>
+</section>
+
+<!-- ============ Made to Mean ============ -->
+<section class="game mean" id="made-to-mean" aria-labelledby="mm-h">
+  <h2 class="title" id="mm-h"><img loading="lazy" src="art/mean-logo.webp" width="1100" height="159" alt="Made to Mean"></h2>
+  <p class="tag">a cozy jeweller's tale</p>
+  <div class="split">
+    <div class="stories" id="stories">
+      <div class="bars" aria-hidden="true"></div>
+      <video class="slide on" muted playsinline preload="none" width="720" height="1280" poster="media/made-to-mean/clip-story-poster.webp" src="media/made-to-mean/clip-story.mp4" aria-label="Ilsa at her office, Theo in the shop talking about a ring, gold melted and quenched, and Theo's reaction to the finished ring"></video>
+      <img class="slide" loading="lazy" width="900" height="1600" src="media/made-to-mean/story-01.webp" alt="Ilsa, tired at her office desk, saying she has unlocked holistic value for eight years and never seen it">
+      <img class="slide" loading="lazy" width="900" height="1600" src="media/made-to-mean/story-02.webp" alt="Ilsa and Theo at the museum beside a necklace in a glass case">
+      <img class="slide" loading="lazy" width="900" height="1600" src="media/made-to-mean/story-03.webp" alt="Theo beaming in the jeweller's shop: You're standing on my towel">
+      <img class="slide" loading="lazy" width="900" height="1600" src="media/made-to-mean/story-04.webp" alt="Agnes's sticky note about ring sizes over the shop bench">
+      <img class="slide" loading="lazy" width="900" height="1600" src="media/made-to-mean/story-05.webp" alt="Theo overjoyed in the shop">
+      <button class="prev" type="button" aria-label="Previous"></button>
+      <button class="next" type="button" aria-label="Next"></button>
+    </div>
+    <div class="about">
+      <span class="status">Coming soon</span>
+      <p>Ilsa quits her office job and borrows a workbench in the little seaside town of Saltmere. Shape the wax, melt the gold, set the stones, and hand each piece to the person it was made for.</p>
+    </div>
+  </div>
+
+  <div class="forge">
+    <h3>Cast one yourself</h3>
+    <canvas id="forge" role="img" aria-label="A crucible pours gold into a ring"></canvas>
+    <button class="btn pour" id="pour-btn" type="button">Hold to pour</button>
+    <label class="engrave" id="engrave" hidden>Who is it for?
+      <input id="engrave-input" type="text" maxlength="22" autocomplete="off" enterkeyhint="done" placeholder="Type a name to engrave">
+      <span class="small">It stays on your screen. Nothing is sent.</span>
+    </label>
+  </div>
+
+  <h3>Every piece has a person behind it</h3>
+  <ul class="cast">
+    <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-ilsa.webp" alt="Ilsa, a young woman with wavy dark hair, holding jeweller's pliers"><b>Ilsa</b><p>That's you. Eight years of slide decks, right up to slide 47.</p><q>I'm taking me offline.</q></li>
+    <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-agnes.webp" alt="Agnes, an older woman with silver hair and round glasses, raising a finger"><b>Agnes</b><p>A retired engraver who teaches by sticky note.</p><q>Weigh twice, melt once.</q></li>
+    <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-theo.webp" alt="Theo, a nervous young man with glasses and binoculars"><b>Theo</b><p>Your first client. He counts seabirds, and he's about to propose.</p><q>I have three plans.</q></li>
+    <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-mara.webp" alt="Mara, a smiling swimmer with a yellow headband and a coral towel"><b>Mara</b><p>Swims in the sea every morning, even in February.</p><q>You're standing on my towel.</q></li>
+  </ul>
+  <ul class="reel">
+    <li class="clip"><video muted loop playsinline preload="none" width="720" height="1280" poster="media/made-to-mean/clip-poster.webp" src="media/made-to-mean/clip.mp4" aria-label="Made to Mean: shaping a wax band, weighing and melting gold, quenching the cast, then two finished sapphire rings turning"></video></li>
+    <li><a href="media/made-to-mean/01-title.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/01-title.webp" alt="Made to Mean title screen with a ring box and showcase photographs"></a></li>
+    <li><a href="media/made-to-mean/03-workbench.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/03-workbench.webp" alt="The workbench with a rose gold ring and its design choices"></a></li>
+    <li><a href="media/made-to-mean/04-melt.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/04-melt.webp" alt="Melting gold with a torch beside the casting flask"></a></li>
+    <li><a href="media/made-to-mean/02-necklace.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/02-necklace.webp" alt="A layered gold necklace with aquamarine drops being worn"></a></li>
+    <li><a href="media/made-to-mean/05-story.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/05-story.webp" alt="A museum story scene: a necklace in a glass case and a line of dialogue"></a></li>
+  </ul>
+</section>
+
+<!-- ============ 5 Star Chayya Kadda ============ -->
+<section class="game kadda" id="chayya-kadda" aria-labelledby="ck-h">
+  <h2 class="title" id="ck-h"><img loading="lazy" src="art/kadda-logo.webp" width="1000" height="333" alt="5 Star Chayya Kadda"></h2>
+  <div class="about">
+    <span class="status">Coming soon</span>
+    <p>A little tea stall by the ferry in Kochi. Pull the perfect chaya, keep the pazhampori coming, and watch the bench fill up with regulars who have opinions.</p>
+  </div>
+
+  <div class="street-wrap" id="street-wrap" data-sky="morning">
+    <div class="street" id="street" tabindex="0" aria-label="The street by the ferry. Scroll sideways to walk along it.">
+      <div class="plate">
+        <img loading="lazy" src="art/street.webp" width="2352" height="900" alt="A blue tea stall under a big tree beside the water, with a boat jetty, a bench and an autorickshaw">
+        <button type="button" class="regular" style="left:46.4%" data-who="kuttan" aria-label="Make Kuttan laugh"><img loading="lazy" src="art/kuttan-idle.webp" width="250" height="420" alt=""></button>
+        <button type="button" class="regular" style="left:53.6%" data-who="saramma" aria-label="Make Saramma laugh"><img loading="lazy" src="art/saramma-idle.webp" width="250" height="420" alt=""></button>
+        <button type="button" class="regular" style="left:61.4%" data-who="pappachan" aria-label="Make Pappachan laugh"><img loading="lazy" src="art/pappachan-idle.webp" width="250" height="420" alt=""></button>
       </div>
     </div>
-    <div class="story">
-      <img loading="lazy" src="media/5-star-chayya-kadda/art/chaya.webp" width="201" height="258" alt="">
-      <p>A little tea stall by the ferry in Kochi. Pull the perfect chaya, keep the pazhampori coming, and watch the bench fill up with regulars who have opinions.</p>
-      <img loading="lazy" src="media/5-star-chayya-kadda/art/chaya.webp" width="201" height="258" alt="">
-    </div>
-    <ul class="shots">
-      <li><a href="media/5-star-chayya-kadda/01-pour.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/01-pour.webp" alt="Perfect pour times four, with the whole bench laughing"></a></li>
-      <li><a href="media/5-star-chayya-kadda/02-morning.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/02-morning.webp" alt="Morning at the tea stall under a big tree, ferry on the water"></a></li>
-      <li><a href="media/5-star-chayya-kadda/03-rain.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/03-rain.webp" alt="The stall in the monsoon, customers under umbrellas"></a></li>
-      <li><a href="media/5-star-chayya-kadda/04-evening.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/04-evening.webp" alt="The stall glowing at sunset"></a></li>
-      <li><a href="media/5-star-chayya-kadda/05-map.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/05-map.webp" alt="A painted map of tea stall branches across Kochi"></a></li>
-    </ul>
+    <canvas class="rain" id="rain" aria-hidden="true"></canvas>
   </div>
+  <div class="skies" role="group" aria-label="Weather">
+    <button type="button" data-sky="morning" aria-pressed="true">Morning</button>
+    <button type="button" data-sky="monsoon" aria-pressed="false">Monsoon</button>
+    <button type="button" data-sky="evening" aria-pressed="false">Evening</button>
+  </div>
+
+  <div class="pourstage">
+    <h3>Pull a chaya</h3>
+    <canvas id="maker" role="img" aria-label="The tea maker pours chaya from a height"></canvas>
+    <p class="hint" id="ck-hint" aria-live="polite">Put your finger on him and drag up. The higher the pour, the better the froth.</p>
+    <button class="btn chaya" id="pull-btn" type="button">Pour for me</button>
+  </div>
+
+  <ul class="reel">
+    <li class="clip land"><video muted loop playsinline preload="none" width="1280" height="720" poster="media/5-star-chayya-kadda/clip-poster.webp" src="media/5-star-chayya-kadda/clip.mp4" aria-label="5 Star Chayya Kadda: customers crowd a tea stall by the water while a perfect pour sends the takings up"></video></li>
+    <li class="land"><a href="media/5-star-chayya-kadda/01-pour.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/01-pour.webp" alt="Perfect pour times four, with the whole bench laughing"></a></li>
+    <li class="land"><a href="media/5-star-chayya-kadda/02-morning.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/02-morning.webp" alt="Morning at the tea stall under a big tree, ferry on the water"></a></li>
+    <li class="land"><a href="media/5-star-chayya-kadda/03-rain.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/03-rain.webp" alt="The stall in the monsoon, customers under umbrellas"></a></li>
+    <li class="land"><a href="media/5-star-chayya-kadda/04-evening.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/04-evening.webp" alt="The stall glowing at sunset"></a></li>
+    <li class="land"><a href="media/5-star-chayya-kadda/05-map.webp"><img loading="lazy" width="1600" height="900" src="media/5-star-chayya-kadda/05-map.webp" alt="A painted map of tea stall branches across Kochi"></a></li>
+  </ul>
 </section>
 </main>
 
@@ -309,98 +221,5 @@ dialog::backdrop{background:rgba(8,6,18,.88)}
 </footer>
 
 <dialog id="zoom" aria-label="Screenshot"><img alt=""></dialog>
-
-<script>
-// The logo animation plays once and rests on its last frame; a click plays it again.
-// The still mark stands in for reduced motion, or when the video will not play.
-(() => {
-  const box = document.getElementById('ident')
-  const still = () => {
-    const img = document.createElement('img')
-    img.src = 'pudding.webp'
-    img.alt = ''
-    box.replaceChildren(img)
-  }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return still()
-  const video = document.createElement('video')
-  video.muted = true
-  video.playsInline = true
-  video.preload = 'auto'
-  video.src = 'pudding.mp4'
-  video.addEventListener('error', still)
-  box.append(video)
-  // a page opened in a background tab may not be allowed to play until it is looked at
-  const play = () => video.play().catch(() => {
-    if (document.hidden) document.addEventListener('visibilitychange', play, { once: true })
-    else still()
-  })
-  play()
-  box.addEventListener('click', () => {
-    if (!video.isConnected) return
-    video.currentTime = 0
-    video.play().catch(still)
-  })
-})()
-
-// Game clips play only while on screen. A tap pauses one, and it stays paused.
-// With reduced motion they wait to be started.
-;(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const clips = [...document.querySelectorAll('.clip')]
-  const state = new Map()
-  const run = video => video.play().catch(() => {})
-  const watch = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-    for (const e of entries) {
-      const s = state.get(e.target)
-      s.seen = e.intersectionRatio >= .35
-      if (s.seen && !s.held) run(s.video)
-      else s.video.pause()
-    }
-  }, { threshold: [0, .35] })
-  for (const clip of clips) {
-    const video = clip.querySelector('video')
-    const button = document.createElement('button')
-    button.type = 'button'
-    const s = { video, held: calm, seen: false }
-    const show = () => {
-      clip.classList.toggle('paused', video.paused)
-      button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video')
-    }
-    const toggle = () => {
-      s.held = !video.paused
-      if (video.paused) run(video)
-      else video.pause()
-    }
-    video.controls = false
-    video.addEventListener('play', show)
-    video.addEventListener('pause', show)
-    video.addEventListener('click', toggle)
-    button.addEventListener('click', toggle)
-    clip.append(button)
-    state.set(clip, s)
-    show()
-    watch && watch.observe(clip)
-  }
-  document.addEventListener('visibilitychange', () => {
-    for (const s of state.values()) if (!document.hidden && s.seen && !s.held) run(s.video)
-  })
-})()
-
-// A screenshot opens large; a click or Escape closes it.
-;(() => {
-  const dialog = document.getElementById('zoom')
-  if (!dialog.showModal) return
-  const big = dialog.querySelector('img')
-  document.addEventListener('click', e => {
-    const link = e.target.closest('.shots a')
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return
-    e.preventDefault()
-    big.src = link.href
-    big.alt = link.querySelector('img').alt
-    dialog.showModal()
-  })
-  dialog.addEventListener('click', () => dialog.close())
-})()
-</script>
 </body>
 </html>
