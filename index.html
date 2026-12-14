@@ -84,16 +84,27 @@
 <!-- ============ Office Games ============ -->
 <section class="game office" id="office-games" aria-labelledby="og-h">
   <div class="poster" id="og-poster">
-    <picture>
-      <source media="(min-width:821px)" srcset="art/office-wide.webp" width="1536" height="1024">
-      <img class="art" loading="lazy" src="art/office-tall.webp?v=3" width="1024" height="1536" alt="Four colleagues leap and lunge toward each other with badminton rackets and table tennis bats">
-    </picture>
+    <div class="scenes" id="og-scenes">
+      <div class="scene" data-kit="ball">
+        <picture>
+          <source media="(min-width:821px)" srcset="art/og-pong-wide.webp" width="1536" height="1024">
+          <img class="art" loading="lazy" src="art/og-pong-tall.webp" width="1024" height="1536" alt="A table tennis singles match in the office after dark">
+        </picture>
+        <canvas class="rally" tabindex="0" role="button" aria-label="Keep the ball in the air"></canvas>
+      </div>
+      <div class="scene" data-kit="shuttle">
+        <picture>
+          <source media="(min-width:821px)" srcset="art/og-badminton-wide.webp" width="1536" height="1024">
+          <img class="art" loading="lazy" src="art/og-badminton-tall.webp" width="1024" height="1536" alt="A badminton singles match on the office court at sunset">
+        </picture>
+        <canvas class="rally" tabindex="0" role="button" aria-label="Keep the shuttle in the air"></canvas>
+      </div>
+    </div>
     <h2 class="wordmark" id="og-h"><img src="art/office-logo.webp" width="1200" height="245" alt="Office Games"></h2>
-    <canvas class="rally" id="rally" tabindex="0" role="button" aria-label="Keep the ball in the air"></canvas>
     <div class="rally-bar">
-      <div class="kit" role="group" aria-label="What to keep in the air">
-        <button type="button" data-kit="ball" aria-pressed="true"><img loading="lazy" src="art/og-ball.webp" alt="">Ball</button>
-        <button type="button" data-kit="shuttle" aria-pressed="false"><img loading="lazy" src="art/og-shuttle.webp" alt="">Shuttle</button>
+      <div class="kit" role="group" aria-label="Which sport">
+        <button type="button" data-go="0" aria-pressed="true"><img loading="lazy" src="art/og-ball.webp" alt="">Table tennis</button>
+        <button type="button" data-go="1" aria-pressed="false"><img loading="lazy" src="art/og-shuttle.webp" alt="">Badminton</button>
       </div>
       <p class="hud" id="og-hud" aria-live="polite">Tap the ball. Ten in a row ends the match.</p>
     </div>

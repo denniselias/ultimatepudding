@@ -105,16 +105,20 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .strike{flex:0 0 62px;text-align:center}
 .strike em{display:block;font:700 26px/1 Fredoka,system-ui,sans-serif;color:#ffcf4a}
 /* wide screens: the board sits beside the painting, so the monster stays in view while you play */
-@media (min-width:821px){.ps-stage{display:grid;grid-template-columns:minmax(0,1fr) 356px;align-items:center;max-width:1260px;margin:0 auto}.ps .poster{width:100%}.board-wrap{padding:0 16px}.ps .wordmark img{width:min(40%,440px)}.hp{left:76%;top:62%}.ko{left:52%}.poster .play{left:auto;right:3%;translate:none;bottom:4%;font-size:clamp(13px,1.3vw,18px);padding:.6em 1em}.office .poster{max-width:min(1180px,calc(96svh * 1.5))}}
+@media (min-width:821px){.ps-stage{display:grid;grid-template-columns:minmax(0,1fr) 356px;align-items:center;max-width:1260px;margin:0 auto}.ps .poster{width:100%}.board-wrap{padding:0 16px}.ps .wordmark img{width:min(40%,440px)}.hp{left:76%;top:62%}.ko{left:52%}.poster .play{left:auto;right:3%;translate:none;bottom:4%;font-size:clamp(13px,1.3vw,18px);padding:.6em 1em}.office .poster{max-width:min(1180px,calc(85svh * 1.5))}}
 
 /* ---------- Office Games ---------- */
 .office{background:#1b1f4a}
 .office .wordmark{top:4%;transform-origin:50% 40%}
 .office .wordmark img{width:min(92%,640px);height:auto}
-.rally{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.rally-bar{position:absolute;left:12px;right:12px;bottom:3%;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
-.kit{display:flex;gap:4px;padding:4px;background:rgba(13,15,40,.88);border-radius:99px;pointer-events:auto}
-.kit button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .14s var(--out),background-color .18s,color .18s}
+.scenes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.scenes::-webkit-scrollbar{display:none}
+.scene{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.rally{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.rally-bar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 0}
+@media (min-width:821px){.rally-bar{flex-direction:row;justify-content:center}.office .wordmark{top:2.5%}.office .wordmark img{width:min(64%,620px)}}
+.kit{display:flex;gap:4px;padding:4px;background:rgba(13,15,40,.88);border-radius:99px}
+.kit button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:138px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .14s var(--out),background-color .18s,color .18s}
 .kit button img{width:24px;height:24px;object-fit:contain}
 .kit button[aria-pressed="true"]{background:#ffd23f;color:#1b1f4a}
 .kit button:active{transform:scale(.96)}

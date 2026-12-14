@@ -1,84 +1,119 @@
-// Keep it up: bat the ball or the shuttle over the painting with taps. Ten in a row brings the match-winning panel.
-import { $, calm, wide, fit, loop, near, image, point, clamp, rand } from './lib.js'
+// Two courts that slide past: table tennis and badminton. Tap the ball or the shuttle to keep it up;
+// ten in a row brings the match-winning panel.
+import { $, calm, wide, fit, loop, near, onScreen, image, point, clamp, rand } from './lib.js'
+
+// where each one rests: the clear air over the net, as fractions of the painting
+const HOME = {
+  ball: { tall: [.5, .52], wide: [.5, .52] },
+  shuttle: { tall: [.5, .52], wide: [.5, .43] }
+}
 
 export function office() {
-  const canvas = $('rally'), poster = $('og-poster'), hud = $('og-hud'), finisher = $('og-finisher')
+  const poster = $('og-poster'), track = $('og-scenes'), hud = $('og-hud'), finisher = $('og-finisher')
   const logo = poster.querySelector('.wordmark')
-  const picks = [...poster.querySelectorAll('[data-kit]')]
+  const tabs = [...poster.querySelectorAll('[data-go]')]
+  let at = 0, auto = !calm, seen = false
+
+  function cheer() {
+    finisher.classList.remove('on')
+    void finisher.offsetWidth
+    finisher.classList.add('on')
+  }
+  const courts = [...track.children].map((scene, i) => court(scene, scene.dataset.kit, {
+    logo, cheer, say: text => { if (at === i) hud.textContent = text }
+  }))
+
+  const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' })
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => go(i)))
+  track.addEventListener('scroll', () => {
+    const i = clamp(Math.round(track.scrollLeft / track.clientWidth), 0, courts.length - 1)
+    if (i === at) return
+    courts[at].rest()
+    at = i
+    tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i))
+    hud.textContent = courts[i].invite()
+  }, { passive: true })
+
+  // it slides by itself only until the visitor takes hold of it
+  const hold = () => { auto = false }
+  poster.addEventListener('pointerdown', hold)
+  poster.addEventListener('keydown', hold)
+  track.addEventListener('wheel', hold, { passive: true })
+  onScreen(poster, v => { seen = v }, .5)
+  setInterval(() => { if (auto && seen && !document.hidden) go((at + 1) % courts.length) }, 5000)
+}
+
+function court(scene, kit, { logo, cheer, say }) {
+  const canvas = scene.querySelector('canvas')
   const { ctx, size } = fit(canvas)
   const thing = { x: 0, y: 0, vx: 0, vy: 0, live: false, angle: 0 }
-  const art = {}, best = { ball: 0, shuttle: 0 }
   const trail = [], bursts = []
-  let kit = 'ball', count = 0, clock = 0
+  let art, count = 0, best = 0, clock = 0, press = null
 
-  near(poster, () => {
-    for (const name of ['ball', 'shuttle']) image(`art/og-${name}.webp`).then(i => { art[name] = i })
-  })
+  near(scene, () => image(`art/og-${kit}.webp`).then(i => { art = i }))
 
-  // the clear middle of each painting
-  const home = () => (wide.matches ? { x: size.w * .485, y: size.h * .55 } : { x: size.w * .5, y: size.h * .55 })
-  const radius = () => clamp(size.w * .036, 16, 28)
+  const home = () => {
+    const [x, y] = HOME[kit][wide.matches ? 'wide' : 'tall']
+    return { x: size.w * x, y: size.h * y }
+  }
+  const radius = () => clamp(size.w * .034, 15, 28)
   const gravity = () => size.h * 1.55
   const invite = () => `Tap the ${kit}. Ten in a row ends the match.`
+  const shuttle = kit === 'shuttle'
 
-  for (const button of picks) {
-    button.addEventListener('click', () => {
-      if (button.dataset.kit === kit) return
-      kit = button.dataset.kit
-      for (const b of picks) b.setAttribute('aria-pressed', b === button)
-      canvas.setAttribute('aria-label', `Keep the ${kit} in the air`)
-      count = 0
-      thing.live = false
-      thing.angle = 0
-      trail.length = 0
-      hud.textContent = invite()
-      // the new one lands with a small flash
-      bursts.push({ ...home(), age: 0, seed: rand(0, 7) })
-    })
+  function rest() {
+    count = 0
+    thing.live = false
+    if (shuttle) thing.angle = 0
+    trail.length = 0
+    bursts.length = 0
   }
-
   function hit(px) {
     const more = 1 + Math.min(count, 20) * .008
     thing.live = true
     // a shuttle leaves the racket much faster than a ball, then brakes hard
-    thing.vy = -size.h * rand(.92, 1.08) * more * (kit === 'shuttle' ? 2.9 : 1)
-    thing.vx = clamp((thing.x - px) * 7, -size.w * .8, size.w * .8) * (kit === 'shuttle' ? 2.2 : 1) + rand(-.14, .14) * size.w
+    thing.vy = -size.h * rand(.92, 1.08) * more * (shuttle ? 2.9 : 1)
+    thing.vx = clamp((thing.x - px) * 7, -size.w * .8, size.w * .8) * (shuttle ? 2.2 : 1) + rand(-.14, .14) * size.w
     count++
     bursts.push({ x: thing.x, y: thing.y + radius(), age: 0, seed: rand(0, 7) })
     navigator.vibrate?.(10)
-    hud.textContent = count < 10 ? `Rally ${count}. ${10 - count} to go.` : `Rally ${count}!`
-    if (count % 10 === 0) {
-      finisher.classList.remove('on')
-      void finisher.offsetWidth
-      finisher.classList.add('on')
-    }
+    say(count < 10 ? `Rally ${count}. ${10 - count} to go.` : `Rally ${count}!`)
+    if (count % 10 === 0) cheer()
   }
   function drop() {
-    best[kit] = Math.max(best[kit], count)
-    hud.textContent = `Rally of ${count}. Best ${best[kit]}. Tap the ${kit} to serve.`
-    count = 0
-    thing.live = false
-    if (kit === 'shuttle') thing.angle = 0
-    trail.length = 0
+    best = Math.max(best, count)
+    say(`Rally of ${count}. Best ${best}. Tap the ${kit} to serve.`)
+    rest()
   }
-  const serve = () => { if (!thing.live) Object.assign(thing, home()) }
 
+  // generous: a thumb does not have to be exact
+  const touches = m => Math.hypot(m.x - thing.x, m.y - thing.y) < Math.max(70, radius() * 4)
   canvas.addEventListener('pointerdown', e => {
     const m = point(canvas, e)
-    serve()
-    // generous: a thumb does not have to be exact
-    if (Math.hypot(m.x - thing.x, m.y - thing.y) < Math.max(74, radius() * 4)) hit(m.x)
+    // in play it answers at once; a resting one waits for a clean tap, so a swipe can slide past it
+    if (!thing.live) press = m
+    else if (touches(m)) hit(m.x)
   })
+  canvas.addEventListener('pointerup', e => {
+    if (!press) return
+    const m = point(canvas, e)
+    if (Math.hypot(m.x - press.x, m.y - press.y) < 12) {
+      Object.assign(thing, home())
+      if (touches(m)) hit(m.x)
+    }
+    press = null
+  })
+  canvas.addEventListener('pointercancel', () => { press = null })
   canvas.addEventListener('keydown', e => {
     if (e.key !== ' ' && e.key !== 'Enter') return
     e.preventDefault()
-    serve()
+    if (!thing.live) Object.assign(thing, home())
     hit(thing.x + rand(-6, 6))
   })
 
   function fly(dt) {
     const r = radius()
-    if (kit === 'shuttle') {
+    if (shuttle) {
       // air drag grows with the square of the speed, so it floats down at a steady pace
       const slow = 1 / (1 + gravity() / (size.h * .6) ** 2 * Math.hypot(thing.vx, thing.vy) * dt)
       thing.vx *= slow
@@ -87,7 +122,7 @@ export function office() {
     thing.vy += gravity() * dt
     thing.x += thing.vx * dt
     thing.y += thing.vy * dt
-    if (kit === 'shuttle') {
+    if (shuttle) {
       // the cork turns to lead the way
       const turn = Math.atan2(thing.vy, thing.vx) - Math.PI / 2 - thing.angle
       thing.angle += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, dt * 16)
@@ -112,16 +147,15 @@ export function office() {
   }
 
   function draw() {
-    const img = art[kit]
-    if (!img) return
+    if (!art) return
     const r = radius()
-    const h = r * (kit === 'shuttle' ? 3.3 : 2.1), w = h * img.width / img.height
+    const h = r * (shuttle ? 3.3 : 2.1), w = h * art.width / art.height
     ctx.save()
     ctx.translate(thing.x, thing.y)
     ctx.rotate(thing.angle)
     ctx.shadowColor = 'rgba(255,214,110,.75)'
     ctx.shadowBlur = 18
-    ctx.drawImage(img, -w / 2, -h / 2, w, h)
+    ctx.drawImage(art, -w / 2, -h / 2, w, h)
     ctx.restore()
   }
 
@@ -138,14 +172,14 @@ export function office() {
       ctx.strokeStyle = `rgba(255,224,110,${1 - k})`
       ctx.lineWidth = 4
       ctx.beginPath()
-      ctx.arc(thing.x, thing.y, r * (kit === 'shuttle' ? 1.7 : 1) + 8 + k * 34, 0, 7)
+      ctx.arc(thing.x, thing.y, r * (shuttle ? 1.7 : 1) + 8 + k * 34, 0, 7)
       ctx.stroke()
     }
 
     for (let i = trail.length - 1; i > 0; i--) {
       ctx.fillStyle = `rgba(255,214,110,${.4 * (1 - i / trail.length)})`
       ctx.beginPath()
-      ctx.arc(trail[i].x, trail[i].y, r * (kit === 'shuttle' ? .5 : 1) * (1 - i / trail.length * .6), 0, 7)
+      ctx.arc(trail[i].x, trail[i].y, r * (shuttle ? .5 : 1) * (1 - i / trail.length * .6), 0, 7)
       ctx.fill()
     }
     draw()
@@ -170,4 +204,6 @@ export function office() {
       }
     }
   })
+
+  return { rest, invite }
 }
