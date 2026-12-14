@@ -216,7 +216,6 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .follow{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border:2px solid rgba(243,230,207,.35);border-radius:99px;color:var(--cream);font:700 14px/1.2 Fredoka,system-ui,sans-serif;text-decoration:none;touch-action:manipulation;transition:transform .1s var(--out)}
 .follow:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.follow:hover{border-color:#ffcf4a}}
-footer .follow{font-size:16px;margin:4px 0;padding:13px 22px;border-color:#ffcf4a}
 
 /* the little pudding that claims the hero's follow button (js/psst.js): it needs room to sit above it */
 .hero .follow{position:relative;z-index:2;margin-top:62px;transition:transform .1s var(--out),background-color .25s,color .25s}
@@ -225,14 +224,27 @@ footer .follow{font-size:16px;margin:4px 0;padding:13px 22px;border-color:#ffcf4
 .psst{position:absolute;left:0;right:0;bottom:calc(100% - 8px);height:0;visibility:hidden;pointer-events:none}
 .psst.on{visibility:visible}
 .psst.said canvas,.psst.said img{pointer-events:auto}
-.psst canvas{position:absolute;left:2px;bottom:0;width:68px;height:69px;max-width:none;transform-origin:50% 100%}
+.psst canvas{position:absolute;left:2px;bottom:0;width:68px;height:71px;max-width:none;transform-origin:50% 100%}
 .psst img{position:absolute;left:66px;bottom:16px;width:126px;height:auto;max-width:none;opacity:0;transform:scale(.4) rotate(-14deg);transform-origin:6% 100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .15s}
 .psst.said img{opacity:1;transform:none;transition-delay:.12s}
-@media (min-width:821px){.hero .follow{margin-top:78px}.psst canvas{left:-14px;width:88px;height:89px}.psst img{left:70px;bottom:20px;width:154px}}
+@media (min-width:821px){.hero .follow{margin-top:78px}.psst canvas{left:-14px;width:88px;height:92px}.psst img{left:70px;bottom:20px;width:154px}}
 @media (prefers-reduced-motion:reduce){.hero .follow.lit{animation:none}.psst img{transition:none}}
-footer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:40px 16px max(28px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;text-align:center}
-footer i{width:54px;height:54px;background:currentColor;-webkit-mask:url(studio-mark.png) center/contain no-repeat;mask:url(studio-mark.png) center/contain no-repeat}
+footer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:0 16px max(28px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;text-align:center}
 footer a{color:inherit;font-size:16px;padding:8px}
+
+/* the finale: the pudding's last word before the page ends (js/finale.js) */
+footer .finale{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:min(84svh,700px);margin:0 -16px 8px;padding:0 0 22px;overflow:hidden;text-decoration:none}
+.finale::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 46% at 50% 54%,rgba(255,130,35,.34),rgba(255,130,35,.1) 55%,transparent);opacity:0;transition:opacity .5s}
+.finale.lit::before{opacity:1}
+.finale img{position:relative;width:min(88vw,360px,46svh);height:auto;opacity:0;transform:scale(.4) rotate(-10deg);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .15s}
+.finale.said img{opacity:1;transform:none}
+.finale .pud{position:relative;z-index:1;width:min(66vw,270px,32svh);height:auto;margin:4px 0 -14px;transform-origin:50% 100%;visibility:hidden}
+.finale.on .pud{visibility:visible}
+.finale .go{position:relative;display:inline-flex;align-items:center;gap:10px;background:#ffcf4a;color:#2a1030;border:3px solid #fff1c4;border-radius:99px;padding:17px 24px;font:700 clamp(16px,4.9vw,23px)/1.2 Fredoka,system-ui,sans-serif;white-space:nowrap}
+.finale.lit .go{animation:lit 2.3s ease-in-out infinite}
+.finale .burst{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.finale:hover .go{background:#ffe07a}}
+@media (prefers-reduced-motion:reduce){.finale.lit .go{animation:none}.finale img,.finale::before{transition:none}}
 
 dialog{border:0;background:transparent;padding:0;margin:auto;max-width:96vw;max-height:94vh}
 dialog img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}

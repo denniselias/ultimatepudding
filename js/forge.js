@@ -1,5 +1,5 @@
 // Hold to pour gold, watch the ring rise out of it, then have a name engraved. Nothing leaves the page.
-import { $, calm, image, near, loop, fit, rand } from './lib.js?v=f5fb6083'
+import { $, calm, image, near, loop, fit, rand } from './lib.js?v=17ba4daa'
 
 export function forge() {
   const canvas = $('forge')

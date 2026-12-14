@@ -1,14 +1,8 @@
 // Once the name is up, a little sly pudding leaps out of the logo, bounces off two of the games and
-// plants itself on the Instagram button (art/brand/mini.webp?v=f5fb6083 is the painted pudding in pieces).
-import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=f5fb6083'
+// plants itself on the Instagram button (art/brand/mini.webp?v=17ba4daa is the painted pudding in pieces).
+import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=17ba4daa'
+import { painter } from './mini.js?v=17ba4daa'
 
-// each piece: where it is in the sheet (x, y, w, h), then where it sits in the whole pudding
-const flame = [0, 0, 510, 438, 256, 82], leaf = [514, 0, 156, 136, 740, 384]
-const plate = [674, 0, 792, 137, 88, 763], body = [0, 442, 666, 481, 152, 353]
-const caramel = [670, 442, 600, 296, 176, 349]
-const eyeL = [1274, 442, 131, 76, 308, 614], eyeR = [1409, 442, 134, 80, 527, 597]
-const mouth = [1547, 442, 144, 77, 425, 694]
-const BOX = { x: 84, y: 78, w: 816 }
 // seconds, how high, whether it spins
 const HOPS = [[.56, 90, 1], [.44, 70, 0], [.5, 96, 0]]
 const HOLD = .08, EVERY = 4.6
@@ -28,34 +22,9 @@ export async function psst() {
     follow.classList.remove('lit')
   })
 
-  const art = await image('art/brand/mini.webp?v=f5fb6083').catch(() => null)
+  const art = await image('art/brand/mini.webp?v=17ba4daa').catch(() => null)
   if (!art) return
-  const c = pud.getContext('2d'), k = pud.width / BOX.w
-
-  function piece([x, y, w, h, a, b], px = 0, py = 0, sx = 1, sy = 1, turn = 0, skew = 0) {
-    c.save()
-    c.translate(px, py)
-    c.rotate(turn)
-    c.transform(sx, 0, skew, sy, 0, 0)
-    c.translate(-px, -py)
-    c.drawImage(art, x, y, w, h, a, b, w, h)
-    c.restore()
-  }
-  // the flame flickers and the leaf nods; `wink` closes the right eye, `blink` closes both
-  function draw(time, wink = 0, blink = 0) {
-    c.setTransform(1, 0, 0, 1, 0, 0)
-    c.clearRect(0, 0, pud.width, pud.height)
-    c.setTransform(k, 0, 0, k, -BOX.x * k, -BOX.y * k)
-    const f = Math.sin(time * 9), g = Math.sin(time * 14 + 1)
-    piece(flame, 511, 500, 1 + g * .04, 1 + f * .09, 0, f * .07)
-    piece(leaf, 745, 505, 1, 1, Math.sin(time * 3) * .12)
-    piece(plate)
-    piece(body)
-    piece(caramel)
-    piece(eyeL, 373, 652, 1, 1 - blink * .88)
-    piece(eyeR, 594, 637, 1, 1 - Math.max(wink, blink) * .88)
-    piece(mouth)
-  }
+  const draw = painter(art, pud)
 
   // x, y are how far the feet are from the perch
   const place = (x, y, sx = 1, sy = 1, turn = 0) => {

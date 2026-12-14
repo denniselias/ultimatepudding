@@ -1,6 +1,6 @@
-// The logo reveal: a cut-paper film of the pudding being made (art/brand/intro.mp4?v=f5fb6083), then the name
+// The logo reveal: a cut-paper film of the pudding being made (art/brand/intro.mp4?v=17ba4daa), then the name
 // pops in letter by letter. Tap to watch it again.
-import { $, calm, image, fit, loop, clamp, outBack } from './lib.js?v=f5fb6083'
+import { $, calm, image, fit, loop, clamp, outBack } from './lib.js?v=17ba4daa'
 
 // one row per letter: x in the atlas, width, height, then its place in the whole name
 const glyphs = [[0,244,272,104,19],[248,179,265,303,22],[431,205,261,435,18],[640,129,256,590,17],[773,273,271,673,10],[1050,230,273,906,10],[1284,178,267,1085,8],[1466,214,286,1216,0],[1684,290,413,0,277],[1978,271,378,242,306],[2253,263,390,468,298],[2520,253,386,685,298],[2777,142,373,909,302],[2923,300,378,1000,301],[3227,285,416,1241,275]]
@@ -10,7 +10,7 @@ const CUE = 3.35
 
 export async function ident() {
   const stage = $('ident'), film = $('ident-film'), still = $('ident-still'), canvas = $('ident-name')
-  const letters = await image('art/brand/letters.webp?v=f5fb6083').catch(() => null)
+  const letters = await image('art/brand/letters.webp?v=17ba4daa').catch(() => null)
   if (!letters) return
 
   let t = calm ? 100 : -1, waited = 0, wave = 4, signed = false
