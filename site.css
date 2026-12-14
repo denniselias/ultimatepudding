@@ -233,18 +233,21 @@ footer{display:flex;flex-direction:column;align-items:center;gap:10px;background
 footer a{color:inherit;font-size:16px;padding:8px}
 
 /* the finale: the pudding's last word before the page ends (js/finale.js) */
-footer .finale{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:min(84svh,700px);margin:0 -16px 8px;padding:0 0 22px;overflow:hidden;text-decoration:none}
-.finale::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 46% at 50% 54%,rgba(255,130,35,.34),rgba(255,130,35,.1) 55%,transparent);opacity:0;transition:opacity .5s}
+footer .finale{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:min(84svh,700px);margin:0 -16px;padding:0 0 40px;overflow:hidden;text-decoration:none}
+/* a pool of light under the button only: any higher and it would shine through the pudding's cut-out eyes */
+.finale::before{content:"";position:absolute;inset:0;background:radial-gradient(min(72%,290px) 74px at 50% calc(100% - 74px),rgba(255,130,35,.42),rgba(255,130,35,.14) 55%,transparent);opacity:0;transition:opacity .5s}
 .finale.lit::before{opacity:1}
-.finale img{position:relative;width:min(88vw,360px,46svh);height:auto;opacity:0;transform:scale(.4) rotate(-10deg);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .15s}
-.finale.said img{opacity:1;transform:none}
-.finale .pud{position:relative;z-index:1;width:min(66vw,270px,32svh);height:auto;margin:4px 0 -14px;transform-origin:50% 100%;visibility:hidden}
-.finale.on .pud{visibility:visible}
-.finale .go{position:relative;display:inline-flex;align-items:center;gap:10px;background:#ffcf4a;color:#2a1030;border:3px solid #fff1c4;border-radius:99px;padding:17px 24px;font:700 clamp(16px,4.9vw,23px)/1.2 Fredoka,system-ui,sans-serif;white-space:nowrap}
+/* the film's top third is air for the jump; the bubble hangs in it, in front */
+.finale .show{position:relative;display:block;width:min(100vw,520px,50svh)}
+.finale video,.finale .still{display:block;width:100%;height:auto;aspect-ratio:1;mix-blend-mode:lighten;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 8%,#000 98%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 1.5%,#000 98.5%,transparent),linear-gradient(transparent,#000 8%,#000 98%,transparent);mask-composite:intersect}
+.finale .say{position:relative;z-index:1;width:min(84vw,340px,32svh);height:auto;margin-bottom:calc(min(100vw,520px,50svh) * -.24);opacity:0;transform:scale(.4) rotate(-10deg);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .15s}
+.finale.said .say{opacity:1;transform:none}
+.finale .go{position:relative;z-index:1;margin-top:calc(min(100vw,520px,50svh) * -.012);display:inline-flex;align-items:center;gap:10px;background:#ffcf4a;color:#2a1030;border:3px solid #fff1c4;border-radius:99px;padding:17px 24px;font:700 clamp(16px,4.9vw,23px)/1.2 Fredoka,system-ui,sans-serif;white-space:nowrap}
 .finale.lit .go{animation:lit 2.3s ease-in-out infinite}
-.finale .burst{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 @media (hover:hover) and (pointer:fine){.finale:hover .go{background:#ffe07a}}
-@media (prefers-reduced-motion:reduce){.finale.lit .go{animation:none}.finale img,.finale::before{transition:none}}
+@media (prefers-reduced-motion:reduce){.finale.lit .go{animation:none}.finale .say,.finale::before{transition:none}}
 
 dialog{border:0;background:transparent;padding:0;margin:auto;max-width:96vw;max-height:94vh}
 dialog img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
