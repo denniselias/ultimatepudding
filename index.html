@@ -102,6 +102,12 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mean .tag{font:700 clamp(24px,3vw,31px)/1.2 Caveat,cursive;color:#f6dfae;margin-top:4px}
 .mean .status{color:#f0cf7e}
 .mean .clip{border:2px solid #c9a24b}
+.mean h3{font:700 clamp(27px,3.8vw,40px)/1.15 Fraunces,Georgia,serif;color:#f0cf7e;text-align:center;margin-top:clamp(48px,8vh,84px);text-wrap:balance}
+.cast{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px;margin-top:26px;text-align:center}
+.cast img{width:100%;max-width:240px;height:auto;margin:0 auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.cast b{position:relative;display:inline-block;margin-top:-16px;rotate:-2deg;background:#f6e7cc;color:#331541;font:700 21px/1.3 Fraunces,Georgia,serif;padding:3px 20px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.cast p{max-width:24ch;margin:10px auto 0;font-size:15px;line-height:1.45;text-wrap:balance}
+.cast q{display:block;margin-top:8px;font:700 23px/1.15 Caveat,cursive;color:#f6dfae;text-wrap:balance}
 
 /* ---------- 5 Star Chayya Kadda ---------- */
 .kadda{background:#f6e7cc;color:#2a1f17;font-family:'Noto Serif Kadda',Georgia,serif;font-weight:700;text-align:center}
@@ -140,6 +146,7 @@ dialog::backdrop{background:rgba(8,6,18,.88)}
   .shots,.office .shots,.kadda .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:8px 18px 22px;scroll-padding-inline:18px;max-width:none}
   .shots li{flex:0 0 min(58%,260px);scroll-snap-align:start}
   .kadda .shots li{flex-basis:84%}
+  .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stall{border-width:7px}
   .story img{display:none}
 }
@@ -249,9 +256,16 @@ dialog::backdrop{background:rgba(8,6,18,.88)}
         <span class="status">Coming soon</span>
         <h2 id="mm-h">Made to Mean</h2>
         <p class="tag">a cozy jeweller's tale</p>
-        <p>Shape the wax, melt the gold, set the stones, and hand each piece to the person it was made for.</p>
+        <p>Ilsa quits her office job and borrows a workbench in the little seaside town of Saltmere. Shape the wax, melt the gold, set the stones, and hand each piece to the person it was made for.</p>
       </div>
     </div>
+    <h3>Every piece has a person behind it</h3>
+    <ul class="cast">
+      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-ilsa.webp" alt="Ilsa, a young woman with wavy dark hair, holding jeweller's pliers"><b>Ilsa</b><p>That's you. Eight years of slide decks, right up to slide 47.</p><q>I'm taking me offline.</q></li>
+      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-agnes.webp" alt="Agnes, an older woman with silver hair and round glasses, raising a finger"><b>Agnes</b><p>A retired engraver who teaches by sticky note.</p><q>Weigh twice, melt once.</q></li>
+      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-theo.webp" alt="Theo, a nervous young man with glasses and binoculars"><b>Theo</b><p>Your first client. He counts seabirds, and he's about to propose.</p><q>I have three plans.</q></li>
+      <li><img loading="lazy" width="520" height="780" src="media/made-to-mean/cast-mara.webp" alt="Mara, a smiling swimmer with a yellow headband and a coral towel"><b>Mara</b><p>Swims in the sea every morning, even in February.</p><q>You're standing on my towel.</q></li>
+    </ul>
     <ul class="shots">
       <li><a href="media/made-to-mean/01-title.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/01-title.webp" alt="Made to Mean title screen with a ring box and showcase photographs"></a></li>
       <li><a href="media/made-to-mean/03-workbench.webp"><img loading="lazy" width="900" height="1600" src="media/made-to-mean/03-workbench.webp" alt="The workbench with a rose gold ring and its design choices"></a></li>
