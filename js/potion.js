@@ -1,7 +1,7 @@
 // A pocket Potion Smash that plays by the game's rules: swipe and every potion slides, twins fuse and
 // chain, the new potion's spell hits the monster, one potion drops in, and the monster counts down.
-import { $, calm, wide, image, near, loop, fit, rand } from './lib.js?v=7f3ac057'
-import { N, swipe, canMove } from './bag.js?v=7f3ac057'
+import { $, calm, wide, image, near, loop, fit, rand } from './lib.js?v=6fdb465a'
+import { N, swipe, canMove } from './bag.js?v=6fdb465a'
 
 const colours = ['#7cf08c', '#ffd166', '#ff8a3d', '#4cc9f0', '#d56bff', '#8f7bff', '#ff3860', '#ffd700']
 // the game's first six fights: monster health, how hard it hits, and swipes between hits

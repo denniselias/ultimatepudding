@@ -22,11 +22,9 @@ section[id]{scroll-margin-top:0}
   background:linear-gradient(var(--sheet) 80%,var(--ink))}
 .hero .ident{display:block;width:min(92vw,calc(52svh / 1.42),520px);flex:none;touch-action:manipulation}
 @media (min-width:821px){.hero .ident{width:min(92vw,calc(64svh / 1.42),520px)}}
-/* the sheet is a shade above the film's own backdrop, so "lighten" leaves no square; edges are feathered too */
-.ident video,.ident img{width:100%;height:auto;aspect-ratio:1;pointer-events:none;mix-blend-mode:lighten;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 3%,#000 99%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(transparent,#000 3%,#000 99%,transparent);mask-composite:intersect}
-.ident canvas{width:104%;max-width:none;aspect-ratio:1706/871;margin:-5% -2% -5.5%;position:relative}
+.ident canvas{display:block;pointer-events:none;position:relative}
+#ident-art{width:100%;height:auto;aspect-ratio:1}
+#ident-name{width:104%;max-width:none;aspect-ratio:1706/871;margin:-5% -2% -5.5%}
 
 /* each game is its own painted name on its own colour */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(100%,460px)}
