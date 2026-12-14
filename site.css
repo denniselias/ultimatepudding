@@ -84,11 +84,26 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .play img{width:36px;height:36px;border-radius:9px}
 .board-wrap{padding:18px 16px 0}
 .board-wrap .hint{color:#ffe59a;margin-bottom:12px}
-.board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(100%,324px);margin:0 auto;padding:9px;border-radius:20px;background:#0f0724;border:3px solid #ffcf4a;touch-action:none}
-.cell{aspect-ratio:1;border-radius:12px;background:#2b1a55;display:grid;place-items:center;touch-action:none;position:relative}
+.board{--gap:7px;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);width:min(100%,324px);margin:0 auto;padding:9px;border-radius:20px;background:#0f0724;border:3px solid #ffcf4a;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cell{aspect-ratio:1;border-radius:12px;background:#2b1a55}
 .cell:nth-child(odd){background:#301e5e}
-.cell.sel{background:#5b3a9e;box-shadow:inset 0 0 0 3px #ffdc55}
-.bottle{width:92%;aspect-ratio:40/48;margin-top:-10%;background:url(media/potion-smash/potions.png) 0 0/800% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.pots{position:absolute;inset:9px;pointer-events:none}
+.pot{position:absolute;left:0;top:0;width:calc((100% - 3 * var(--gap)) / 4);aspect-ratio:1;transition:transform var(--slide,130ms) cubic-bezier(.33,1,.68,1)}
+.pot>div{width:100%;height:100%;display:grid;place-items:center}
+.pot b{position:absolute;right:3px;bottom:3px;min-width:21px;padding:0 4px;border-radius:6px;border:2px solid rgba(255,255,255,.75);font:700 13px/17px Fredoka,system-ui,sans-serif;text-align:center;color:#fff;text-shadow:0 1px 0 #000,0 0 3px #000}
+.bottle{display:block;width:92%;aspect-ratio:40/48;margin-top:-10%;background:url(media/potion-smash/potions.png) 0 0/800% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.strip{display:flex;align-items:center;gap:10px;width:min(100%,324px);margin:0 auto 10px;font-size:12px;line-height:1.2;color:#d9ccf5}
+.next{flex:0 0 46px;text-align:center}
+.next .bottle{width:34px;margin:0 auto 1px}
+.meters{flex:1;display:grid;gap:7px;min-width:0}
+.meter{display:grid;grid-template-columns:52px 1fr 28px;align-items:center;gap:6px}
+.meter i{height:10px;border-radius:9px;background:#0f0724;overflow:hidden}
+.meter b{display:block;height:100%;transform-origin:left;transition:transform .25s var(--out)}
+.meter em{font-style:normal;font-weight:700;text-align:right;color:#fff}
+.foe b{background:linear-gradient(90deg,#ff3860,#ff9f43)}
+.you b{background:linear-gradient(90deg,#2fbf71,#7cf08c)}
+.strike{flex:0 0 62px;text-align:center}
+.strike em{display:block;font:700 26px/1 Fredoka,system-ui,sans-serif;color:#ffcf4a}
 /* wide screens: the board sits beside the painting, so the monster stays in view while you play */
 @media (min-width:821px){.ps-stage{display:grid;grid-template-columns:minmax(0,1fr) 356px;align-items:center;max-width:1260px;margin:0 auto}.ps .poster{width:100%}.board-wrap{padding:0 16px}.ps .wordmark img{width:min(40%,440px)}.hp{left:76%;top:62%}.ko{left:52%}.poster .play{left:auto;right:3%;translate:none;bottom:4%;font-size:clamp(13px,1.3vw,18px);padding:.6em 1em}.office .poster{max-width:min(1180px,calc(96svh * 1.5))}}
 
@@ -169,6 +184,10 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .pourstage .hint{max-width:34ch;margin:8px auto 0;padding:0 12px}
 .chaya{background:#f6e7cc;color:#3a2316;box-shadow:0 5px 0 #a9825a;font-family:Fredoka,system-ui,sans-serif}
 
+.follow{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;border:2px solid rgba(243,230,207,.35);border-radius:99px;color:var(--cream);font:700 14px/1.2 Fredoka,system-ui,sans-serif;text-decoration:none;touch-action:manipulation;transition:transform .1s var(--out)}
+.follow:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.follow:hover{border-color:#ffcf4a}}
+footer .follow{font-size:16px;margin:4px 0;padding:13px 22px;border-color:#ffcf4a}
 footer{display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:40px 16px max(28px,env(safe-area-inset-bottom));font-size:14px;font-weight:700;text-align:center}
 footer i{width:54px;height:54px;background:currentColor;-webkit-mask:url(studio-mark.png) center/contain no-repeat;mask:url(studio-mark.png) center/contain no-repeat}
 footer a{color:inherit;font-size:16px;padding:8px}
