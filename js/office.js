@@ -16,7 +16,7 @@ export function office() {
   })
 
   // the clear middle of each painting
-  const home = () => (wide.matches ? { x: size.w * .485, y: size.h * .55 } : { x: size.w * .5, y: size.h * .5 })
+  const home = () => (wide.matches ? { x: size.w * .485, y: size.h * .55 } : { x: size.w * .5, y: size.h * .55 })
   const radius = () => clamp(size.w * .036, 16, 28)
   const gravity = () => size.h * 1.55
   const invite = () => `Tap the ${kit}. Ten in a row ends the match.`
