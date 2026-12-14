@@ -112,7 +112,14 @@ h3{text-align:center;font-size:clamp(25px,6.6vw,40px);line-height:1.15;padding:0
 .office .wordmark{top:4%;transform-origin:50% 40%}
 .office .wordmark img{width:min(92%,640px);height:auto}
 .rally{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.hud{position:absolute;left:12px;right:12px;bottom:3%;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);background:rgba(13,15,40,.82);border-radius:99px;padding:8px 18px;font-weight:700;font-size:15px;text-align:center;pointer-events:none}
+.rally-bar{position:absolute;left:12px;right:12px;bottom:3%;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.kit{display:flex;gap:4px;padding:4px;background:rgba(13,15,40,.88);border-radius:99px;pointer-events:auto}
+.kit button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:118px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .14s var(--out),background-color .18s,color .18s}
+.kit button img{width:24px;height:24px;object-fit:contain}
+.kit button[aria-pressed="true"]{background:#ffd23f;color:#1b1f4a}
+.kit button:active{transform:scale(.96)}
+@media (hover:hover) and (pointer:fine){.kit button[aria-pressed="false"]:hover{background:rgba(255,255,255,.14)}}
+.hud{margin:0;max-width:100%;background:rgba(13,15,40,.82);border-radius:99px;padding:8px 18px;font-weight:700;font-size:15px;text-align:center}
 .finisher{position:absolute;left:50%;top:50%;width:min(74%,340px);height:auto;border-radius:16px;border:4px solid #fff;box-shadow:0 24px 60px rgba(0,0,0,.6);translate:-50% -50%;opacity:0;pointer-events:none}
 .finisher.on{animation:slam 2.6s var(--out)}
 @keyframes slam{0%{opacity:0;transform:scale(1.8) rotate(10deg)}9%{opacity:1;transform:scale(1) rotate(-3deg)}88%{opacity:1;transform:scale(1.02) rotate(-3deg)}100%{opacity:0;transform:translateY(40px) rotate(-6deg)}}
