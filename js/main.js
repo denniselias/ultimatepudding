@@ -1,13 +1,13 @@
-import { ident } from './ident.js?v=db43ff5d'
-import { psst } from './psst.js?v=db43ff5d'
-import { finale } from './finale.js?v=db43ff5d'
-import { media } from './media.js?v=db43ff5d'
-import { potion } from './potion.js?v=db43ff5d'
-import { office } from './office.js?v=db43ff5d'
-import { library } from './library.js?v=db43ff5d'
-import { stories } from './stories.js?v=db43ff5d'
-import { forge } from './forge.js?v=db43ff5d'
-import { kadda } from './kadda.js?v=db43ff5d'
+import { ident } from './ident.js?v=c193972d'
+import { psst } from './psst.js?v=c193972d'
+import { finale } from './finale.js?v=c193972d'
+import { media } from './media.js?v=c193972d'
+import { potion } from './potion.js?v=c193972d'
+import { office } from './office.js?v=c193972d'
+import { library } from './library.js?v=c193972d'
+import { stories } from './stories.js?v=c193972d'
+import { forge } from './forge.js?v=c193972d'
+import { kadda } from './kadda.js?v=c193972d'
 
 // each part stands alone, so a fault in one leaves the others working
 for (const part of [ident, psst, finale, media, potion, office, library, stories, forge, kadda]) {

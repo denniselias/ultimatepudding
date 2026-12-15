@@ -1,7 +1,7 @@
 // Once the name is up, a little sly pudding leaps out of the logo, bounces off two of the games and
-// plants itself on the Instagram button (art/brand/mini.webp?v=db43ff5d is the painted pudding in pieces).
-import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=db43ff5d'
-import { painter } from './mini.js?v=db43ff5d'
+// plants itself on the Instagram button (art/brand/mini.webp?v=c193972d is the painted pudding in pieces).
+import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=c193972d'
+import { painter } from './mini.js?v=c193972d'
 
 // seconds, how high, whether it spins
 const HOPS = [[.56, 90, 1], [.44, 70, 0], [.5, 96, 0]]
@@ -24,7 +24,7 @@ export async function psst() {
     follow.classList.remove('lit')
   })
 
-  const art = await image('art/brand/mini.webp?v=db43ff5d').catch(() => null)
+  const art = await image('art/brand/mini.webp?v=c193972d').catch(() => null)
   if (!art) return
   const draw = painter(art, pud)
 

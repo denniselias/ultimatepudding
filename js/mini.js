@@ -1,4 +1,4 @@
-// The painted pudding in pieces (art/brand/mini.webp?v=db43ff5d), drawn into any canvas at any size.
+// The painted pudding in pieces (art/brand/mini.webp?v=c193972d), drawn into any canvas at any size.
 
 // each piece: where it is in the sheet (x, y, w, h), then where it sits in the whole pudding
 const flame = [0, 0, 510, 438, 256, 82], leaf = [514, 0, 156, 136, 740, 384]

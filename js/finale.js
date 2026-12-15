@@ -1,6 +1,6 @@
 // The end of the page: a film of the sly pudding crashing down onto the Instagram button
-// (art/brand/finale.mp4?v=db43ff5d). The button takes each landing, then the bubble asks; it plays again and again.
-import { calm, near, onScreen, loop } from './lib.js?v=db43ff5d'
+// (art/brand/finale.mp4?v=c193972d). The button takes each landing, then the bubble asks; it plays again and again.
+import { calm, near, onScreen, loop } from './lib.js?v=c193972d'
 
 // seconds into the film: first landing, second landing, time to speak up
 const SLAM = .42, LAND = 2.6, ASK = 3.1
@@ -31,7 +31,9 @@ export function finale() {
       { transform: `translateY(${-much * 5}px) scale(${1 - much * .04},${1 + much * .08})` },
       { transform: 'none' }
     ], { duration: 260, easing: 'ease-out' })
-    stage.animate([{ translate: '0 0' }, { translate: `0 ${much * 6}px` }, { translate: `0 ${-much * 3}px` }, { translate: '0 0' }], { duration: 180 })
+    // shake the film itself: moving the whole block would cut the film off from the page behind it,
+    // and the blend that hides its square (mix-blend-mode: lighten) would flash a dark box
+    film.animate([{ translate: '0 0' }, { translate: `0 ${much * 6}px` }, { translate: `0 ${-much * 3}px` }, { translate: '0 0' }], { duration: 180 })
   }
 
   function play() {
