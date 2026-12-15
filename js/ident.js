@@ -1,16 +1,18 @@
-// The logo reveal: a cut-paper film of the pudding being made (art/brand/intro.mp4?v=022cbd79), then the name
+// The logo reveal: a cut-paper film of the pudding being made (art/brand/intro.mp4?v=db43ff5d), then the name
 // pops in letter by letter. Tap to watch it again.
-import { $, calm, image, fit, loop, clamp, outBack } from './lib.js?v=022cbd79'
+import { $, calm, image, fit, loop, clamp, outBack } from './lib.js?v=db43ff5d'
 
 // one row per letter: x in the atlas, width, height, then its place in the whole name
 const glyphs = [[0,244,272,104,19],[248,179,265,303,22],[431,205,261,435,18],[640,129,256,590,17],[773,273,271,673,10],[1050,230,273,906,10],[1284,178,267,1085,8],[1466,214,286,1216,0],[1684,290,413,0,277],[1978,271,378,242,306],[2253,263,390,468,298],[2520,253,386,685,298],[2777,142,373,909,302],[2923,300,378,1000,301],[3227,285,416,1241,275]]
 const NAME = { w: 1526, h: 691 }, PAD = 90
 // seconds into the film when the face is done and the name can start
 const CUE = 3.35
+// how fast everything plays; 2 = twice as fast (the film's own clock, so CUE above stays in film seconds)
+const SPEED = 2
 
 export async function ident() {
   const stage = $('ident'), film = $('ident-film'), still = $('ident-still'), canvas = $('ident-name')
-  const letters = await image('art/brand/letters.webp?v=022cbd79').catch(() => null)
+  const letters = await image('art/brand/letters.webp?v=db43ff5d').catch(() => null)
   if (!letters) return
 
   let t = calm ? 100 : -1, waited = 0, wave = 4, signed = false
@@ -54,6 +56,7 @@ export async function ident() {
   }
   const play = () => film.play().catch(e => e.name !== 'AbortError' && rest())
   film.muted = true
+  film.defaultPlaybackRate = film.playbackRate = SPEED
   play()
   film.addEventListener('error', rest, true)
   document.addEventListener('visibilitychange', () => !document.hidden && !film.hidden && !film.ended && play())
@@ -65,7 +68,7 @@ export async function ident() {
       if (film.currentTime >= CUE || film.ended || waited > 10) t = 0
       else return
     }
-    t += dt * 1.33
+    t += dt * 1.33 * SPEED
     wave += dt
     if (wave > 6.5) wave = 0
     if (t < 1.9) wave = 4
@@ -81,6 +84,7 @@ export async function ident() {
     still.hidden = true
     film.hidden = false
     film.currentTime = 0
+    film.playbackRate = SPEED
     t = -1
     waited = 0
     signed = false

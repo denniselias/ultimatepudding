@@ -1,11 +1,13 @@
 // Once the name is up, a little sly pudding leaps out of the logo, bounces off two of the games and
-// plants itself on the Instagram button (art/brand/mini.webp?v=022cbd79 is the painted pudding in pieces).
-import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=022cbd79'
-import { painter } from './mini.js?v=022cbd79'
+// plants itself on the Instagram button (art/brand/mini.webp?v=db43ff5d is the painted pudding in pieces).
+import { $, calm, wide, image, loop, clamp, out } from './lib.js?v=db43ff5d'
+import { painter } from './mini.js?v=db43ff5d'
 
 // seconds, how high, whether it spins
 const HOPS = [[.56, 90, 1], [.44, 70, 0], [.5, 96, 0]]
 const HOLD = .08, EVERY = 4.6
+// the leap runs this much faster than before, in step with the logo film (js/ident.js)
+const SPEED = 2
 
 export async function psst() {
   const stage = $('ident'), follow = document.querySelector('.hero .follow')
@@ -22,7 +24,7 @@ export async function psst() {
     follow.classList.remove('lit')
   })
 
-  const art = await image('art/brand/mini.webp?v=022cbd79').catch(() => null)
+  const art = await image('art/brand/mini.webp?v=db43ff5d').catch(() => null)
   if (!art) return
   const draw = painter(art, pud)
 
@@ -96,7 +98,7 @@ export async function psst() {
       step = 'soon'
       t = 0
     }
-    t += dt
+    t += step === 'sit' ? dt : dt * SPEED
     // painted frames change a dozen times a second, like paper animation
     const frame = Math.floor(now * 12)
     if (step === 'soon') {

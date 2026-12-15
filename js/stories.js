@@ -1,5 +1,5 @@
 // The story, told the way Instagram tells one: tap right for the next, left for the one before.
-import { $, calm, onScreen, loop } from './lib.js?v=022cbd79'
+import { $, calm, onScreen, loop } from './lib.js?v=db43ff5d'
 
 export function stories() {
   const box = $('stories')

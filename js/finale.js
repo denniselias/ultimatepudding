@@ -1,10 +1,12 @@
 // The end of the page: a film of the sly pudding crashing down onto the Instagram button
-// (art/brand/finale.mp4?v=022cbd79). The button takes each landing, then the bubble asks; it plays again and again.
-import { calm, near, onScreen, loop } from './lib.js?v=022cbd79'
+// (art/brand/finale.mp4?v=db43ff5d). The button takes each landing, then the bubble asks; it plays again and again.
+import { calm, near, onScreen, loop } from './lib.js?v=db43ff5d'
 
 // seconds into the film: first landing, second landing, time to speak up
 const SLAM = .42, LAND = 2.6, ASK = 3.1
-const PAUSE = 4000
+const PAUSE = 2500
+// twice as fast as the film was rendered
+const SPEED = 2
 
 export function finale() {
   const stage = document.querySelector('.finale')
@@ -28,8 +30,8 @@ export function finale() {
       { transform: `translateY(${much * 12}px) scale(${1 + much * .09},${1 - much * .22})` },
       { transform: `translateY(${-much * 5}px) scale(${1 - much * .04},${1 + much * .08})` },
       { transform: 'none' }
-    ], { duration: 460, easing: 'ease-out' })
-    stage.animate([{ translate: '0 0' }, { translate: `0 ${much * 6}px` }, { translate: `0 ${-much * 3}px` }, { translate: '0 0' }], { duration: 320 })
+    ], { duration: 260, easing: 'ease-out' })
+    stage.animate([{ translate: '0 0' }, { translate: `0 ${much * 6}px` }, { translate: `0 ${-much * 3}px` }, { translate: '0 0' }], { duration: 180 })
   }
 
   function play() {
@@ -37,6 +39,7 @@ export function finale() {
     gone?.cancel()
     stage.classList.remove('said')
     film.currentTime = 0
+    film.playbackRate = SPEED
     film.play().catch(e => e.name !== 'AbortError' && rest())
   }
   // the sitting pudding melts away before the next one drops in
@@ -58,6 +61,7 @@ export function finale() {
   }
 
   film.muted = true
+  film.defaultPlaybackRate = film.playbackRate = SPEED
   film.addEventListener('error', rest)
   film.addEventListener('ended', () => {
     if (running) again = setTimeout(replay, PAUSE)
@@ -84,7 +88,7 @@ export function finale() {
     if (step === 2 && t >= ASK) {
       step = 3
       stage.classList.add('said')
-      say.animate([{ rotate: '-6deg' }, { rotate: '5deg' }, { rotate: '-2deg' }, { rotate: '0deg' }], { duration: 620, delay: 200 })
+      say.animate([{ rotate: '-6deg' }, { rotate: '5deg' }, { rotate: '-2deg' }, { rotate: '0deg' }], { duration: 340, delay: 100 })
     }
   })
 }
